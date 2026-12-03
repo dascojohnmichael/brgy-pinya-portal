@@ -1,0 +1,28 @@
+{
+  "name": "barangay-pinya-portal",
+  "version": "1.0.0",
+  "description": "Barangay Pinya Multi-Purpose Hall Profiling, Records, and Certificate Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check lib/seed.js"
+  },
+  "keywords": [
+    "barangay",
+    "pinya",
+    "labo",
+    "camarines-norte",
+    "profiling",
+    "certificates"
+  ],
+  "author": "BSIT-1B Group (Dasco, Ultra, Nebres, Ramos, Porcincula, Asis, Visitacion, Balmonte)",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.1"
+  },
+  "engines": {
+    "node": ">=18.11"
+  }
+}

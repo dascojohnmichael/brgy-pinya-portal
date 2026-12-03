@@ -1,0 +1,6 @@
+node_modules/
+.env
+# Runtime data (residents' personal information) — never commit this
+data/
+*.log
+.DS_Store
