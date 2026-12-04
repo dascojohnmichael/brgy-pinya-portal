@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Barangay Pinya — Profiling & Records System</title>
   <!-- Tailwind CSS -->
- <link rel="stylesheet" href="/tailwind.css" />
+  <link rel="stylesheet" href="/tailwind.css" />
   <!-- Google Fonts: Inter, Playfair Display / Lora (formal serif), and Pacifico / Kaushan Script for "Office of the Punong Barangay" -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,7 @@
     .nav-item {
       position: relative;
       transition: background-color 220ms ease, color 220ms ease,
-                  transform 220ms ease, box-shadow 220ms ease;
+      transform 220ms ease, box-shadow 220ms ease;
     }
     .nav-item:hover {
       transform: translateX(3px);
@@ -116,7 +116,7 @@
     #view-documents [onclick^="navigate"],
     #view-facilities [onclick^="navigate"] {
       transition: transform 220ms ease, box-shadow 220ms ease,
-                  border-color 220ms ease, background-color 220ms ease;
+      border-color 220ms ease, background-color 220ms ease;
     }
     #view-dashboard [onclick^="navigate"]:hover,
     #view-profile [onclick^="navigate"]:hover,
@@ -246,413 +246,448 @@
   </aside>
 
   <!-- Main Content Area with Low-Opacity Background Logo Watermark -->
-  <div class="flex-1 flex flex-col min-w-0 relative">
 
-    <!-- Low-Opacity Background Watermark of pinya_logo.jpg -->
-    <div class="fixed inset-0 lg:left-[268px] pointer-events-none flex items-center justify-center z-0 overflow-hidden">
-      <img src="pinya_logo.jpg" onerror="this.onerror=null; this.src=window.PINYA_LOGO_SVG;" alt="" aria-hidden="true" class="w-[340px] sm:w-[460px] md:w-[540px] max-w-[82vw] opacity-[0.065] select-none object-contain" />
-    </div>
+  <!-- Low-Opacity Background Watermark of pinya_logo.jpg -->
+  <div class="fixed inset-0 lg:left-[268px] pointer-events-none flex items-center justify-center z-0 overflow-hidden">
+    <img src="pinya_logo.jpg" onerror="this.onerror=null; this.src=window.PINYA_LOGO_SVG;" alt="" aria-hidden="true" class="w-[340px] sm:w-[460px] md:w-[540px] max-w-[82vw] opacity-[0.065] select-none object-contain" />
+  </div>
 
-    <!-- Top Bar: Global Search & Role Switcher -->
-    <div class="sticky top-0 z-20 bg-cream/90 backdrop-blur-md border-b border-border-warm px-4 sm:px-8 py-3.5">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+  <!-- Top Bar: Global Search & Role Switcher -->
+  <div class="sticky top-0 z-20 bg-cream/90 backdrop-blur-md border-b border-border-warm px-4 sm:px-8 py-3.5">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
 
-        <!-- Global Resident Search Bar -->
-        <div class="relative flex-1 max-w-xl">
-          <div class="relative flex items-center">
-            <svg class="w-4 h-4 text-ink-muted absolute left-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-            <input
-                    type="text"
-                    id="global-search-input"
-                    oninput="handleGlobalSearch(this.value)"
-                    onfocus="handleGlobalSearch(this.value)"
-                    placeholder="Search resident by name, address, or Barangay ID..."
-                    class="w-full pl-11 pr-10 py-2.5 bg-white border border-border-warm rounded-full text-sm text-ink-dark placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-warm-brown/30 focus:border-warm-brown transition-all shadow-2xs"
-            />
-            <button id="clear-global-search" onclick="clearGlobalSearch()" class="hidden absolute right-3.5 text-ink-muted hover:text-ink-dark text-xs font-medium px-1.5 py-0.5 rounded-full bg-beige">Clear</button>
-          </div>
-          <!-- Live Search Dropdown Results -->
-          <div id="global-search-dropdown" class="hidden absolute left-0 right-0 mt-2 bg-white border border-border-warm rounded-2xl shadow-lg overflow-hidden z-40 max-h-80 overflow-y-auto">
-            <!-- Populated dynamically -->
-          </div>
+      <!-- Global Resident Search Bar -->
+      <div class="relative flex-1 max-w-xl">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-ink-muted absolute left-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input
+                  type="text"
+                  id="global-search-input"
+                  oninput="handleGlobalSearch(this.value)"
+                  onfocus="handleGlobalSearch(this.value)"
+                  placeholder="Search resident by name, address, or Barangay ID..."
+                  class="w-full pl-11 pr-10 py-2.5 bg-white border border-border-warm rounded-full text-sm text-ink-dark placeholder-ink-muted focus:outline-none focus:ring-2 focus:ring-warm-brown/30 focus:border-warm-brown transition-all shadow-2xs"
+          />
+          <button id="clear-global-search" onclick="clearGlobalSearch()" class="hidden absolute right-3.5 text-ink-muted hover:text-ink-dark text-xs font-medium px-1.5 py-0.5 rounded-full bg-beige">Clear</button>
         </div>
+        <!-- Live Search Dropdown Results -->
+        <div id="global-search-dropdown" class="hidden absolute left-0 right-0 mt-2 bg-white border border-border-warm rounded-2xl shadow-lg overflow-hidden z-40 max-h-80 overflow-y-auto">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
 
-        <!-- Top Right Account / Role Switcher -->
-        <div class="hidden lg:flex items-center gap-3 self-end sm:self-auto">
+      <!-- Top Right Account / Role Switcher -->
+      <div class="hidden lg:flex items-center gap-3 self-end sm:self-auto">
             <span id="role-status-pill" class="text-xs px-3 py-1 rounded-full bg-beige border border-border-warm text-ink-muted font-medium">
               Public / Resident Mode
             </span>
 
-        </div>
       </div>
     </div>
+  </div>
 
-    <!-- Main Workspace Container -->
-    <main class="flex-1 px-4 sm:px-8 py-7 max-w-6xl w-full mx-auto relative z-10">
+  <!-- Main Workspace Container -->
+  <main class="flex-1 px-4 sm:px-8 py-7 max-w-6xl w-full mx-auto relative z-10">
 
-      <!-- ==================== VIEW 1: DASHBOARD ==================== -->
-      <section id="view-dashboard" class="space-y-6">
-        <!-- Hero Welcome Banner (Matching Proposal Screenshot) -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-beige via-[#EDE2D0] to-[#E2D2B8] border border-border-warm p-6 sm:p-9 shadow-2xs">
-          <div class="relative z-10 max-w-2xl">
-            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-2">WELCOME TO YOUR COMMUNITY PORTAL</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink-dark leading-tight mb-3">Welcome to<br/>Barangay Pinya!</h2>
-            <p class="text-sm sm:text-base text-ink-dark/80 leading-relaxed">A clean, organized, and accessible barangay for a stronger community. Purok 1 Brgy. Pinya, Labo, Camarines Norte.</p>
-            <div class="mt-5 flex flex-wrap gap-2.5">
-              <button onclick="navigate('documents')" class="px-4 py-2.5 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-sm font-medium transition-colors shadow-xs">
-                Request / Print Certificate
-              </button>
-              <button onclick="navigate('facilities')" class="px-4 py-2.5 rounded-xl bg-white/90 hover:bg-white text-ink-dark border border-border-warm text-sm font-medium transition-colors">
-                Reserve Facility / Equipment
-              </button>
-            </div>
-          </div>
-          <!-- Decorative subtle seal on the right of hero banner -->
-          <img src="pinya_logo.jpg" onerror="this.onerror=null; this.src=window.PINYA_LOGO_SVG;" alt="" class="hidden sm:block absolute -right-6 -bottom-10 w-64 h-64 object-contain opacity-20 pointer-events-none" />
-        </div>
-
-        <!-- Quick Overview Metrics -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-          <div onclick="navigate('profile')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
-            <div class="text-xs font-medium text-ink-muted">Enrolled Residents</div>
-            <div id="stat-residents" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">0</div>
-            <div class="text-[11px] text-warm-brown mt-1">Registered in database</div>
-          </div>
-          <div onclick="navigate('documents')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
-            <div class="text-xs font-medium text-ink-muted">Certificates Issued</div>
-            <div id="stat-certificates" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">0</div>
-            <div class="text-[11px] text-warm-brown mt-1">Logged transactions</div>
-          </div>
-          <div onclick="navigate('facilities')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
-            <div class="text-xs font-medium text-ink-muted">Barangay Facilities</div>
-            <div id="stat-facilities" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">5</div>
-            <div class="text-[11px] text-emerald-700 mt-1">Available for community</div>
-          </div>
-          <div onclick="navigate('facilities')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
-            <div class="text-xs font-medium text-ink-muted">Equipment / Facility Bookings</div>
-            <div id="stat-appointments" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">0</div>
-            <div class="text-[11px] text-warm-brown mt-1">Scheduled appointments</div>
-          </div>
-        </div>
-
-        <!-- Two-Column Dashboard Feed (Latest Announcements + Bayanihan Card) -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Latest Announcements -->
-          <div class="lg:col-span-2 bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs">
-            <div class="flex items-center justify-between mb-5 pb-3 border-b border-border-warm">
-              <div class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-beige flex items-center justify-center text-warm-brown">
-                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z"/></svg>
-                  </span>
-                <h3 class="font-bold text-base text-ink-dark">Latest Announcements</h3>
-              </div>
-              <button id="btn-new-announcement" onclick="openAnnouncementModal()" class="hidden px-3 py-1.5 rounded-xl bg-warm-brown text-white text-xs font-medium hover:bg-warm-brown-dark transition-colors">
-                + Post Announcement
-              </button>
-            </div>
-
-            <div id="announcements-list" class="divide-y divide-border-warm">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
-
-          <!-- Right Column: Inspirational Bayanihan Card & Barangay Officials Summary -->
-          <div class="space-y-6">
-            <div class="bg-beige/70 border border-border-warm rounded-3xl p-7 flex flex-col justify-center min-h-[220px]">
-              <blockquote class="font-serif text-2xl font-bold text-ink-dark leading-snug mb-3">
-                “Bayanihan starts in our barangay.”
-              </blockquote>
-              <p class="text-sm text-ink-muted">Working together for a stronger community.</p>
-            </div>
-
-            <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-3">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-warm-brown">BARANGAY OFFICE DETAILS</p>
-              <div class="text-sm font-semibold text-ink-dark">Hon. Reymon V. Samonte</div>
-              <div class="text-xs text-ink-muted">Punong Barangay • Barangay Pinya</div>
-              <div class="pt-2 border-t border-border-warm space-y-1.5 text-xs text-ink-dark/80">
-                <div><span class="font-medium">Address:</span> Purok 1 Brgy. Pinya, Labo, Camarines Norte</div>
-                <div><span class="font-medium">Contact:</span> 0938-898-0464</div>
-                <div><span class="font-medium">Official Page:</span> Barangay Pinya Official</div>
-                <div><span class="font-medium">Office Hours:</span> Mon – Fri, 8:00 AM – 5:00 PM</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== VIEW 2: RESIDENT PROFILE ==================== -->
-      <section id="view-profile" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-1">RESIDENT INFORMATION</p>
-            <h2 class="font-serif text-3xl font-bold text-ink-dark">Resident Profile</h2>
-            <p class="text-sm text-ink-muted mt-1">View resident information in one organized place. Use the search bar above or select a resident below.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button id="btn-enroll-from-profile" onclick="navigate('admin')" class="px-4 py-2.5 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
-              + Enroll Resident (Admin)
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- Hero Welcome Banner (Matching Proposal Screenshot) -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-beige via-[#EDE2D0] to-[#E2D2B8] border border-border-warm p-6 sm:p-9 shadow-2xs">
+        <div class="relative z-10 max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-2">WELCOME TO YOUR COMMUNITY PORTAL</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink-dark leading-tight mb-3">Welcome to<br/>Barangay Pinya!</h2>
+          <p class="text-sm sm:text-base text-ink-dark/80 leading-relaxed">A clean, organized, and accessible barangay for a stronger community. Purok 1 Brgy. Pinya, Labo, Camarines Norte.</p>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            <button onclick="navigate('documents')" class="px-4 py-2.5 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-sm font-medium transition-colors shadow-xs">
+              Request / Print Certificate
+            </button>
+            <button onclick="navigate('facilities')" class="px-4 py-2.5 rounded-xl bg-white/90 hover:bg-white text-ink-dark border border-border-warm text-sm font-medium transition-colors">
+              Reserve Facility / Equipment
             </button>
           </div>
         </div>
+        <!-- Decorative subtle seal on the right of hero banner -->
+        <img src="pinya_logo.jpg" onerror="this.onerror=null; this.src=window.PINYA_LOGO_SVG;" alt="" class="hidden sm:block absolute -right-6 -bottom-10 w-64 h-64 object-contain opacity-20 pointer-events-none" />
+      </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Resident Directory Selector List -->
-          <div class="bg-white/95 border border-border-warm rounded-3xl p-5 shadow-2xs flex flex-col max-h-[620px]">
-            <div class="mb-3">
-              <label class="text-xs font-semibold text-ink-muted block mb-1.5">Enrolled Residents Directory</label>
-              <input type="text" id="profile-filter-input" oninput="renderResidentDirectoryList(this.value)" placeholder="Filter list by name or Purok..." class="w-full px-3.5 py-2 rounded-xl bg-cream border border-border-warm text-sm focus:outline-none focus:border-warm-brown" />
+      <!-- Quick Overview Metrics -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div onclick="navigate('profile')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
+          <div class="text-xs font-medium text-ink-muted">Enrolled Residents</div>
+          <div id="stat-residents" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">0</div>
+          <div class="text-[11px] text-warm-brown mt-1">Registered in database</div>
+        </div>
+        <div onclick="navigate('documents')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
+          <div class="text-xs font-medium text-ink-muted">Certificates Issued</div>
+          <div id="stat-certificates" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">0</div>
+          <div class="text-[11px] text-warm-brown mt-1">Logged transactions</div>
+        </div>
+        <div onclick="navigate('facilities')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
+          <div class="text-xs font-medium text-ink-muted">Barangay Facilities</div>
+          <div id="stat-facilities" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">5</div>
+          <div class="text-[11px] text-emerald-700 mt-1">Available for community</div>
+        </div>
+        <div onclick="navigate('facilities')" class="cursor-pointer bg-white/90 hover:bg-white border border-border-warm rounded-2xl p-4 sm:p-5 transition-all shadow-2xs">
+          <div class="text-xs font-medium text-ink-muted">Equipment / Facility Bookings</div>
+          <div id="stat-appointments" class="font-serif text-2xl sm:text-3xl font-bold text-ink-dark mt-1">0</div>
+          <div class="text-[11px] text-warm-brown mt-1">Scheduled appointments</div>
+        </div>
+      </div>
+
+      <!-- Two-Column Dashboard Feed (Latest Announcements + Bayanihan Card) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Latest Announcements -->
+        <div class="lg:col-span-2 bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs">
+          <div class="flex items-center justify-between mb-5 pb-3 border-b border-border-warm">
+            <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-beige flex items-center justify-center text-warm-brown">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z"/></svg>
+                  </span>
+              <h3 class="font-bold text-base text-ink-dark">Latest Announcements</h3>
             </div>
-            <div id="resident-directory-list" class="flex-1 overflow-y-auto space-y-2 pr-1">
-              <!-- Populated dynamically -->
-            </div>
+            <button id="btn-new-announcement" onclick="openAnnouncementModal()" class="hidden px-3 py-1.5 rounded-xl bg-warm-brown text-white text-xs font-medium hover:bg-warm-brown-dark transition-colors">
+              + Post Announcement
+            </button>
           </div>
 
-          <!-- Selected Resident Detailed Card (Matching Proposal Screenshot 3) -->
-          <div class="lg:col-span-2 bg-white/95 border border-border-warm rounded-3xl p-6 sm:p-8 shadow-2xs">
-            <div id="resident-profile-card">
-              <!-- Populated dynamically -->
+          <div id="announcements-list" class="divide-y divide-border-warm">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Right Column: Inspirational Bayanihan Card & Barangay Officials Summary -->
+        <div class="space-y-6">
+          <div class="bg-beige/70 border border-border-warm rounded-3xl p-7 flex flex-col justify-center min-h-[220px]">
+            <blockquote class="font-serif text-2xl font-bold text-ink-dark leading-snug mb-3">
+              “Bayanihan starts in our barangay.”
+            </blockquote>
+            <p class="text-sm text-ink-muted">Working together for a stronger community.</p>
+          </div>
+
+          <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-3">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-warm-brown">BARANGAY OFFICE DETAILS</p>
+            <div class="text-sm font-semibold text-ink-dark">Hon. Reymon V. Samonte</div>
+            <div class="text-xs text-ink-muted">Punong Barangay • Barangay Pinya</div>
+            <div class="pt-2 border-t border-border-warm space-y-1.5 text-xs text-ink-dark/80">
+              <div><span class="font-medium">Address:</span> Purok 1 Brgy. Pinya, Labo, Camarines Norte</div>
+              <div><span class="font-medium">Contact:</span> 0938-898-0464</div>
+              <div><span class="font-medium">Official Page:</span> Barangay Pinya Official</div>
+              <div><span class="font-medium">Office Hours:</span> Mon – Fri, 8:00 AM – 5:00 PM</div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- ==================== VIEW 3: DOCUMENTS (CERTIFICATES, HISTORY, RESOLUTIONS) ==================== -->
-      <section id="view-documents" class="hidden space-y-6">
+    <!-- ==================== VIEW 2: RESIDENT PROFILE ==================== -->
+    <section id="view-profile" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-1">PREPARE AND PRINT</p>
-          <h2 class="font-serif text-3xl font-bold text-ink-dark">Documents</h2>
-          <p class="text-sm text-ink-muted mt-1">Choose a template, enter or edit resident details, choose A4 or Legal size, preview, and print.</p>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-1">RESIDENT INFORMATION</p>
+          <h2 class="font-serif text-3xl font-bold text-ink-dark">Resident Profile</h2>
+          <p class="text-sm text-ink-muted mt-1">View resident information in one organized place. Use the search bar above or select a resident below.</p>
         </div>
-
-        <!-- Document Sub-Tabs (Matching Proposal Screenshot 1) -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="switchDocTab('prepare')" data-doctab="prepare" class="doc-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-warm-brown text-white transition-colors">
-            Prepare & Print
-          </button>
-          <button onclick="switchDocTab('history')" data-doctab="history" class="doc-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-beige/80 text-ink-dark hover:bg-tan transition-colors">
-            Certificate History
-          </button>
-          <button onclick="switchDocTab('resolutions')" data-doctab="resolutions" class="doc-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-beige/80 text-ink-dark hover:bg-tan transition-colors">
-            Resolutions (Officials Only)
+        <div class="flex items-center gap-2">
+          <button id="btn-enroll-from-profile" onclick="navigate('admin')" class="px-4 py-2.5 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+            + Enroll Resident (Admin)
           </button>
         </div>
+      </div>
 
-        <!-- DOC TAB 1: PREPARE & PRINT -->
-        <div id="doctab-prepare" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Left: Document Template Selector -->
-          <div class="lg:col-span-2 bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="font-bold text-base text-ink-dark">Choose a Document Template</h3>
-              <span class="text-xs text-ink-muted">Fit-to-Print A4 & Legal</span>
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Resident Directory Selector List -->
+        <div class="bg-white/95 border border-border-warm rounded-3xl p-5 shadow-2xs flex flex-col max-h-[620px]">
+          <div class="mb-3">
+            <label class="text-xs font-semibold text-ink-muted block mb-1.5">Enrolled Residents Directory</label>
+            <input type="text" id="profile-filter-input" oninput="renderResidentDirectoryList(this.value)" placeholder="Filter list by name or Purok..." class="w-full px-3.5 py-2 rounded-xl bg-cream border border-border-warm text-sm focus:outline-none focus:border-warm-brown" />
+          </div>
+          <div id="resident-directory-list" class="flex-1 overflow-y-auto space-y-2 pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
 
-            <div class="space-y-3">
-              <!-- Template 1 -->
-              <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                  </div>
-                  <div>
-                    <div class="font-bold text-sm sm:text-base text-ink-dark">Certificate of Residency</div>
-                    <div class="text-xs text-ink-muted">Official proof of residence in Barangay Pinya</div>
-                  </div>
-                </div>
-                <button onclick="openCertificateEditor('Certificate of Residency')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
-                  Prepare & Print
-                </button>
-              </div>
+        <!-- Selected Resident Detailed Card (Matching Proposal Screenshot 3) -->
+        <div class="lg:col-span-2 bg-white/95 border border-border-warm rounded-3xl p-6 sm:p-8 shadow-2xs">
+          <div id="resident-profile-card">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
 
-              <!-- Template 2 -->
-              <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                  </div>
-                  <div>
-                    <div class="font-bold text-sm sm:text-base text-ink-dark">Certificate of Indigency</div>
-                    <div class="text-xs text-ink-muted">For medical, educational, or social assistance</div>
-                  </div>
-                </div>
-                <button onclick="openCertificateEditor('Certificate of Indigency')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
-                  Prepare & Print
-                </button>
-              </div>
+    <!-- ==================== VIEW 3: DOCUMENTS (CERTIFICATES, HISTORY, RESOLUTIONS) ==================== -->
+    <section id="view-documents" class="hidden space-y-6">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-1">PREPARE AND PRINT</p>
+        <h2 class="font-serif text-3xl font-bold text-ink-dark">Documents</h2>
+        <p class="text-sm text-ink-muted mt-1">Choose a template, enter or edit resident details, choose A4 or Legal size, preview, and print.</p>
+      </div>
 
-              <!-- Template 3 -->
-              <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                  </div>
-                  <div>
-                    <div class="font-bold text-sm sm:text-base text-ink-dark">Barangay Clearance</div>
-                    <div class="text-xs text-ink-muted">Good moral character & local clearance certificate</div>
-                  </div>
-                </div>
-                <button onclick="openCertificateEditor('Barangay Clearance')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
-                  Prepare & Print
-                </button>
-              </div>
+      <!-- Document Sub-Tabs (Matching Proposal Screenshot 1) -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchDocTab('prepare')" data-doctab="prepare" class="doc-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-warm-brown text-white transition-colors">
+          Prepare & Print
+        </button>
+        <button onclick="switchDocTab('history')" data-doctab="history" class="doc-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-beige/80 text-ink-dark hover:bg-tan transition-colors">
+          Certificate History
+        </button>
+        <button onclick="switchDocTab('resolutions')" data-doctab="resolutions" class="doc-tab-btn px-4 py-2.5 rounded-xl text-sm font-medium bg-beige/80 text-ink-dark hover:bg-tan transition-colors">
+          Resolutions (Officials Only)
+        </button>
+      </div>
 
-              <!-- Template 4: Barangay ID -->
-              <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
-                <div class="flex items-center gap-3.5">
-                  <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2"/></svg>
-                  </div>
-                  <div>
-                    <div class="font-bold text-sm sm:text-base text-ink-dark">Barangay Identification Card (ID)</div>
-                    <div class="text-xs text-ink-muted">Official printable resident identification card</div>
-                  </div>
-                </div>
-                <button onclick="openCertificateEditor('Barangay Identification Card')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
-                  Prepare & Print
-                </button>
-              </div>
-            </div>
+      <!-- DOC TAB 1: PREPARE & PRINT -->
+      <div id="doctab-prepare" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left: Document Template Selector -->
+        <div class="lg:col-span-2 bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-base text-ink-dark">Choose a Document Template</h3>
+            <span class="text-xs text-ink-muted">Fit-to-Print A4 & Legal</span>
+          </div>
 
-            <!-- Template 5: Barangay Business Clearance -->
+          <div class="space-y-3">
+            <!-- Template 1 -->
             <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
-
               <div class="flex items-center gap-3.5">
                 <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                  </svg>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 </div>
-
                 <div>
-                  <div class="font-bold text-sm sm:text-base text-ink-dark">
-                    Barangay Business Clearance
-                  </div>
-                  <div class="text-xs text-ink-muted">
-                    Official clearance for business establishments
-                  </div>
+                  <div class="font-bold text-sm sm:text-base text-ink-dark">Certificate of Residency</div>
+                  <div class="text-xs text-ink-muted">Official proof of residence in Barangay Pinya</div>
                 </div>
               </div>
-
-              <button onclick="openCertificateEditor('Barangay Business Clearance')"
-                      class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+              <button onclick="openCertificateEditor('Certificate of Residency')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
                 Prepare & Print
               </button>
             </div>
 
-          </div>
-
-            <div class="p-4 rounded-2xl bg-beige/60 border border-border-warm text-xs text-ink-muted leading-relaxed">
-              All certificates feature the official <strong>Office of the Punong Barangay</strong> letterhead and support single-page fit-to-print formatting for both <strong>A4 (210 × 297 mm)</strong> and <strong>Legal (8.5 × 14 in)</strong> paper sizes.
-            </div>
-          </div>
-
-          <!-- Right: Recent Certificate History Preview -->
-          <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-bold text-base text-ink-dark">Certificate History</h3>
-                <button onclick="switchDocTab('history')" class="text-xs font-medium text-warm-brown hover:underline">View all</button>
+            <!-- Template 2 -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-ink-dark">Certificate of Indigency</div>
+                  <div class="text-xs text-ink-muted">For medical, educational, or social assistance</div>
+                </div>
               </div>
-              <div id="recent-cert-preview" class="space-y-3">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-            <div class="mt-5 p-4 rounded-2xl bg-beige/60 border border-border-warm text-xs text-ink-muted">
-              Complete certificate issuance logs are protected and accessible to authorized barangay officials.
-            </div>
-          </div>
-        </div>
-
-        <!-- DOC TAB 2: CERTIFICATE HISTORY -->
-        <div id="doctab-history" class="hidden bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border-warm">
-            <div>
-              <h3 class="font-bold text-lg text-ink-dark">Issued Certificate History</h3>
-              <p class="text-xs text-ink-muted">Complete audit trail of printed certificates and barangay IDs.</p>
-            </div>
-            <input type="text" id="cert-history-search" oninput="renderCertificateHistory(this.value)" placeholder="Search by resident or control no..." class="px-4 py-2 rounded-xl bg-cream border border-border-warm text-sm focus:outline-none focus:border-warm-brown" />
-          </div>
-          <div id="cert-history-content">
-            <!-- Populated dynamically based on Admin Auth -->
-          </div>
-        </div>
-
-        <!-- DOC TAB 3: BARANGAY RESOLUTIONS (OFFICIALS ONLY) -->
-        <div id="doctab-resolutions" class="hidden bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
-          <div id="resolutions-content">
-            <!-- Populated dynamically based on Admin Auth -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== VIEW 4: FACILITIES, EQUIPMENT & APPOINTMENTS ==================== -->
-      <section id="view-facilities" class="hidden space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-1">COMMUNITY RESOURCES & INVENTORY</p>
-            <h2 class="font-serif text-3xl font-bold text-ink-dark">Barangay Facilities & Equipment</h2>
-            <p class="text-sm text-ink-muted mt-1">Explore available facilities, check equipment inventory, and book an appointment ahead of time.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="relative">
-              <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-              <input type="text" id="facility-search-input" oninput="renderFacilitiesGrid(this.value)" placeholder="Search facilities..." class="pl-9 pr-4 py-2 bg-white border border-border-warm rounded-full text-sm focus:outline-none focus:border-warm-brown" />
-            </div>
-            <button onclick="openBookingModal()" class="px-4 py-2.5 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors shadow-2xs">
-              + Book Facility / Equipment
-            </button>
-          </div>
-        </div>
-
-        <!-- Facilities Cards Grid (Matching Proposal Screenshot 2) -->
-        <div id="facilities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Equipment Inventory & Appointment Requests -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
-          <!-- Equipment Inventory List -->
-          <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-border-warm">
-              <div>
-                <h3 class="font-bold text-base text-ink-dark">Equipment Inventory List</h3>
-                <p class="text-xs text-ink-muted">Available barangay equipment for borrowing</p>
-              </div>
-              <button id="btn-add-equipment" onclick="openEquipmentModal()" class="hidden px-3 py-1.5 rounded-xl bg-warm-brown text-white text-xs font-medium hover:bg-warm-brown-dark">
-                + Add Item
+              <button onclick="openCertificateEditor('Certificate of Indigency')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+                Prepare & Print
               </button>
             </div>
-            <div id="equipment-inventory-list" class="divide-y divide-border-warm">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
 
-          <!-- Facility & Equipment Appointments Log -->
-          <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-border-warm">
-              <div>
-                <h3 class="font-bold text-base text-ink-dark">Borrowing & Facility Appointments</h3>
-                <p class="text-xs text-ink-muted">Scheduled requests prepared by barangay staff</p>
+            <!-- Template 3 -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-ink-dark">Barangay Clearance</div>
+                  <div class="text-xs text-ink-muted">Good moral character & local clearance certificate</div>
+                </div>
               </div>
-              <button onclick="openBookingModal()" class="text-xs font-semibold text-warm-brown hover:underline">+ New Request</button>
+              <button onclick="openCertificateEditor('Barangay Clearance')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+                Prepare & Print
+              </button>
             </div>
-            <div id="appointments-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
-              <!-- Populated dynamically -->
+
+            <!-- Template 4: Barangay ID -->
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
+              <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2"/></svg>
+                </div>
+                <div>
+                  <div class="font-bold text-sm sm:text-base text-ink-dark">Barangay Identification Card (ID)</div>
+                  <div class="text-xs text-ink-muted">Official printable resident identification card</div>
+                </div>
+              </div>
+              <button onclick="openCertificateEditor('Barangay Identification Card')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+                Prepare & Print
+              </button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- ==================== VIEW 5: ADMIN PORTAL (RESIDENT ENROLLMENT & PASSWORD SETTINGS) ==================== -->
-      <section id="view-admin" class="hidden space-y-6">
-        <div id="admin-portal-content">
-          <!-- Rendered dynamically: Login prompt if logged out, or Full Admin Dashboard if logged in -->
-        </div>
-      </section>
+          <!-- Template 5: Barangay Business Clearance -->
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
 
-    </main>
-  </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+
+              <div>
+                <div class="font-bold text-sm sm:text-base text-ink-dark">
+                  Barangay Business Clearance
+                </div>
+                <div class="text-xs text-ink-muted">
+                  Official clearance for business establishments
+                </div>
+              </div>
+            </div>
+
+            <button onclick="openCertificateEditor('Barangay Business Clearance')"
+                    class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+              Prepare & Print
+            </button>
+          </div>
+
+          <!-- Template 6: Certificate of Indigency (Scholarship) -->
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422A12.083 12.083 0 0121 17.5M12 14l-6.16-3.422A12.083 12.083 0 003 17.5M12 14v7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-sm sm:text-base text-ink-dark">Certificate of Indigency (Scholarship)</div>
+                <div class="text-xs text-ink-muted">For scholarship applications (CHED, CNPGCEAP, etc.)</div>
+              </div>
+            </div>
+            <button onclick="openCertificateEditor('Certificate of Indigency (Scholarship)')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+              Prepare &amp; Print
+            </button>
+          </div>
+
+          <!-- Template 7: Certificate of Indigency (Medical Assistance) -->
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-beige flex items-center justify-center text-warm-brown">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2-2z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-sm sm:text-base text-ink-dark">Certificate of Indigency (Medical Assistance)</div>
+                <div class="text-xs text-ink-muted">For a resident requesting medical assistance for a family member</div>
+              </div>
+            </div>
+            <button onclick="openCertificateEditor('Certificate of Indigency (Medical Assistance)')" class="px-4 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors">
+              Prepare &amp; Print
+            </button>
+          </div>
+
+        </div>
+
+        <div class="p-4 rounded-2xl bg-beige/60 border border-border-warm text-xs text-ink-muted leading-relaxed">
+          All certificates feature the official <strong>Office of the Punong Barangay</strong> letterhead and support single-page fit-to-print formatting for both <strong>A4 (210 × 297 mm)</strong> and <strong>Legal (8.5 × 14 in)</strong> paper sizes.
+        </div>
+      </div>
+
+      <!-- Right: Recent Certificate History Preview -->
+      <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-base text-ink-dark">Certificate History</h3>
+            <button onclick="switchDocTab('history')" class="text-xs font-medium text-warm-brown hover:underline">View all</button>
+          </div>
+          <div id="recent-cert-preview" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+        <div class="mt-5 p-4 rounded-2xl bg-beige/60 border border-border-warm text-xs text-ink-muted">
+          Complete certificate issuance logs are protected and accessible to authorized barangay officials.
+        </div>
+      </div>
+
+      <!-- DOC TAB 2: CERTIFICATE HISTORY -->
+      <div id="doctab-history" class="hidden bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-border-warm">
+          <div>
+            <h3 class="font-bold text-lg text-ink-dark">Issued Certificate History</h3>
+            <p class="text-xs text-ink-muted">Complete audit trail of printed certificates and barangay IDs.</p>
+          </div>
+          <input type="text" id="cert-history-search" oninput="renderCertificateHistory(this.value)" placeholder="Search by resident or control no..." class="px-4 py-2 rounded-xl bg-cream border border-border-warm text-sm focus:outline-none focus:border-warm-brown" />
+        </div>
+        <div id="cert-history-content">
+          <!-- Populated dynamically based on Admin Auth -->
+        </div>
+      </div>
+
+      <!-- DOC TAB 3: BARANGAY RESOLUTIONS (OFFICIALS ONLY) -->
+      <div id="doctab-resolutions" class="hidden bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
+        <div id="resolutions-content">
+          <!-- Populated dynamically based on Admin Auth -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FACILITIES, EQUIPMENT & APPOINTMENTS ==================== -->
+    <section id="view-facilities" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-1">COMMUNITY RESOURCES & INVENTORY</p>
+          <h2 class="font-serif text-3xl font-bold text-ink-dark">Barangay Facilities & Equipment</h2>
+          <p class="text-sm text-ink-muted mt-1">Explore available facilities, check equipment inventory, and book an appointment ahead of time.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="text" id="facility-search-input" oninput="renderFacilitiesGrid(this.value)" placeholder="Search facilities..." class="pl-9 pr-4 py-2 bg-white border border-border-warm rounded-full text-sm focus:outline-none focus:border-warm-brown" />
+          </div>
+          <button onclick="openBookingModal()" class="px-4 py-2.5 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs sm:text-sm font-medium transition-colors shadow-2xs">
+            + Book Facility / Equipment
+          </button>
+        </div>
+      </div>
+
+      <!-- Facilities Cards Grid (Matching Proposal Screenshot 2) -->
+      <div id="facilities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Equipment Inventory & Appointment Requests -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
+        <!-- Equipment Inventory List -->
+        <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-border-warm">
+            <div>
+              <h3 class="font-bold text-base text-ink-dark">Equipment Inventory List</h3>
+              <p class="text-xs text-ink-muted">Available barangay equipment for borrowing</p>
+            </div>
+            <button id="btn-add-equipment" onclick="openEquipmentModal()" class="hidden px-3 py-1.5 rounded-xl bg-warm-brown text-white text-xs font-medium hover:bg-warm-brown-dark">
+              + Add Item
+            </button>
+          </div>
+          <div id="equipment-inventory-list" class="divide-y divide-border-warm">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Facility & Equipment Appointments Log -->
+        <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-border-warm">
+            <div>
+              <h3 class="font-bold text-base text-ink-dark">Borrowing & Facility Appointments</h3>
+              <p class="text-xs text-ink-muted">Scheduled requests prepared by barangay staff</p>
+            </div>
+            <button onclick="openBookingModal()" class="text-xs font-semibold text-warm-brown hover:underline">+ New Request</button>
+          </div>
+          <div id="appointments-list" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ADMIN PORTAL (RESIDENT ENROLLMENT & PASSWORD SETTINGS) ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div id="admin-portal-content">
+        <!-- Rendered dynamically: Login prompt if logged out, or Full Admin Dashboard if logged in -->
+      </div>
+    </section>
+
+  </main>
 </div>
+</div>
+
 
 <!-- ==================== CERTIFICATE PREVIEW & FIT-TO-PRINT MODAL ==================== -->
 <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs overflow-y-auto">
@@ -1069,8 +1104,8 @@
     banner.id = 'server-help-banner';
     banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#7f1d1d;color:#fff;padding:10px 16px;font-size:13px;line-height:1.45;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;';
     banner.innerHTML = `<span><strong>The portal server is not running.</strong> ${fromFile
-      ? 'This page was opened as a file. Start the server (double-click <code>start.bat</code> on Windows or run <code>npm start</code>), then open <code>http://localhost:3000</code> in your browser.'
-      : 'Start it (double-click <code>start.bat</code> on Windows or run <code>npm start</code>), then press Retry.'}</span>
+            ? 'This page was opened as a file. Start the server (double-click <code>start.bat</code> on Windows or run <code>npm start</code>), then open <code>http://localhost:3000</code> in your browser.'
+            : 'Start it (double-click <code>start.bat</code> on Windows or run <code>npm start</code>), then press Retry.'}</span>
       <button id="server-help-retry" style="background:#fff;color:#7f1d1d;border:0;border-radius:999px;padding:4px 14px;font-weight:600;cursor:pointer;">Retry</button>`;
     document.body.appendChild(banner);
     document.getElementById('server-help-retry').addEventListener('click', async () => {
@@ -1742,37 +1777,37 @@
     <div style="margin: 10px 44px 0 44px; border-bottom: 2px solid #1369A8;"></div>
     </div>
     `;
-    }
+  }
 
-    window.updateCertificatePreview = function() {
-      const printArea = document.getElementById('print-area');
-      const docType = window.appState.activeDocType;
-      const name = (document.getElementById('cert-input-name').value || 'JUAN DELA CRUZ').toUpperCase();
-      const age = document.getElementById('cert-input-age').value || '28';
-      const status = document.getElementById('cert-input-status').value || 'Single';
-      const address = document.getElementById('cert-input-address').value || 'Purok 1, Barangay Pinya, Labo, Camarines Norte';
-      const purpose = document.getElementById('cert-input-purpose').value || 'Official / Local Requirement';
-      const dateRaw = document.getElementById('cert-input-date').value;
-      const controlNo = document.getElementById('cert-input-or').value || 'BP-2026-001';
-      const selectedResident = window.appState.residents.find(
-      r => r.id === document.getElementById('cert-resident-select').value) || {};
+  window.updateCertificatePreview = function() {
+    const printArea = document.getElementById('print-area');
+    const docType = window.appState.activeDocType;
+    const name = (document.getElementById('cert-input-name').value || 'JUAN DELA CRUZ').toUpperCase();
+    const age = document.getElementById('cert-input-age').value || '28';
+    const status = document.getElementById('cert-input-status').value || 'Single';
+    const address = document.getElementById('cert-input-address').value || 'Purok 1, Barangay Pinya, Labo, Camarines Norte';
+    const purpose = document.getElementById('cert-input-purpose').value || 'Official / Local Requirement';
+    const dateRaw = document.getElementById('cert-input-date').value;
+    const controlNo = document.getElementById('cert-input-or').value || 'BP-2026-001';
+    const selectedResident = window.appState.residents.find(
+            r => r.id === document.getElementById('cert-resident-select').value) || {};
 
-      const occupation = selectedResident.occupation || '';
-      const nationality = selectedResident.nationality || 'Filipino';
-      const barangayId = selectedResident.barangayId || '';
-      const formattedDate = dateRaw
-        ? new Date(dateRaw + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-        : 'November 29, 2026';
+    const occupation = selectedResident.occupation || '';
+    const nationality = selectedResident.nationality || 'Filipino';
+    const barangayId = selectedResident.barangayId || '';
+    const formattedDate = dateRaw
+            ? new Date(dateRaw + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+            : 'November 29, 2026';
 
-      // Special Layout if Barangay Identification Card is selected
-      if (docType === 'Barangay Identification Card') {
-        const raw = id => document.getElementById(id).value;
-        const val = id => raw(id).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const dateText = id => raw(id)
-          ? new Date(raw(id) + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-          : '';
+    // Special Layout if Barangay Identification Card is selected
+    if (docType === 'Barangay Identification Card') {
+      const raw = id => document.getElementById(id).value;
+      const val = id => raw(id).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const dateText = id => raw(id)
+              ? new Date(raw(id) + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+              : '';
 
-        printArea.innerHTML = `
+      printArea.innerHTML = `
     <div>
     ${buildOfficialHeaderHTML()}
     <div style="padding: 36px 24px; text-align: center;">
@@ -1861,41 +1896,41 @@
     <span>Purok 1 Brgy. Pinya, Labo, Camarines Norte • Valid Official Barangay ID</span>
     </div>
     `;
-        return;
-      }
+      return;
+    }
 
-      // BARANGAY BUSINESS CLEARANCE
-      if (docType === 'Barangay Business Clearance') {
+    // BARANGAY BUSINESS CLEARANCE
+    if (docType === 'Barangay Business Clearance') {
 
-        const getBusiness = (id) =>
-          (document.getElementById(id)?.value || '')
-            .trim()
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
+      const getBusiness = (id) =>
+              (document.getElementById(id)?.value || '')
+                      .trim()
+                      .replace(/&/g, '&amp;')
+                      .replace(/</g, '&lt;')
+                      .replace(/>/g, '&gt;')
+                      .replace(/"/g, '&quot;')
+                      .replace(/'/g, '&#39;');
 
-        const businessName = getBusiness('business-name');
-        const businessOwner = getBusiness('business-owner');
-        const businessLocation = getBusiness('business-location');
-        const ownerAddress = getBusiness('business-owner-address');
+      const businessName = getBusiness('business-name');
+      const businessOwner = getBusiness('business-owner');
+      const businessLocation = getBusiness('business-location');
+      const ownerAddress = getBusiness('business-owner-address');
 
-        const officials = [
-          ['HON. REYMON V. SAMONTE', 'Punong Barangay'],
-          ['HON. ROMMEL B. CALZADA', 'Barangay Kagawad'],
-          ['HON. ROMEO D. CERENO', 'Barangay Kagawad'],
-          ['HON. WENDELL N. RULLON', 'Barangay Kagawad'],
-          ['HON. CANDELARIA C. ISIDRO', 'Barangay Kagawad'],
-          ['HON. AMELIA B. OCTAVIO', 'Barangay Kagawad'],
-          ['HON. LEDNICKY M. BELMONTE III', 'Barangay Kagawad'],
-          ['HON. BRYAN M. DELATORRE', 'Barangay Kagawad'],
-          ['HON. VAN-EARL T. LOPEZ', 'Barangay Kagawad'],
-          ['SUZETTE P. SANCHO', 'Barangay Secretary'],
-          ['HARLENE M. BERJA', 'Barangay Treasurer']
-        ];
+      const officials = [
+        ['HON. REYMON V. SAMONTE', 'Punong Barangay'],
+        ['HON. ROMMEL B. CALZADA', 'Barangay Kagawad'],
+        ['HON. ROMEO D. CERENO', 'Barangay Kagawad'],
+        ['HON. WENDELL N. RULLON', 'Barangay Kagawad'],
+        ['HON. CANDELARIA C. ISIDRO', 'Barangay Kagawad'],
+        ['HON. AMELIA B. OCTAVIO', 'Barangay Kagawad'],
+        ['HON. LEDNICKY M. BELMONTE III', 'Barangay Kagawad'],
+        ['HON. BRYAN M. DELATORRE', 'Barangay Kagawad'],
+        ['HON. VAN-EARL T. LOPEZ', 'Barangay Kagawad'],
+        ['SUZETTE P. SANCHO', 'Barangay Secretary'],
+        ['HARLENE M. BERJA', 'Barangay Treasurer']
+      ];
 
-        printArea.innerHTML = `
+      printArea.innerHTML = `
     <div style="background:white; color:black; width:100%; box-sizing:border-box; padding:8px 18px; font-family:Arial,sans-serif;"> ${buildOfficialHeaderHTML()}
 
     <h2 style="text-align:center; font-family:Georgia,serif; font-size:20px; font-weight:bold; font-style:italic; text-decoration:underline; margin:18px 0 25px;"> BARANGAY BUSINESS CLEARANCE </h2>
@@ -2058,28 +2093,28 @@
     `;
 
       return;
-        }
+    }
 
-      // CERTIFICATE OF RESIDENCY WITH BARANGAY OFFICIALS
-      if (docType === 'Certificate of Residency') {
+    // CERTIFICATE OF RESIDENCY WITH BARANGAY OFFICIALS
+    if (docType === 'Certificate of Residency') {
 
-        const residencyOfficials = [
-          ['HON. REYMON V. SAMONTE', 'Punong Barangay'],
-          ['HON. ROMMEL B. CALZADA', 'Committee on Public Works & Infrastructure|Committee on Agriculture|Committee on Environmental Protection'],
-          ['HON. ROMEO D. CERENO', 'Committee on Peace and Order|Committee on Rules and Ethics|Committee on Bids and Award'],
-          ['HON. WENDELL N. RULLON', 'Committee on Finance & Appropriations|Committee on Revenue and Economic and Enterprise|Committee on Ways & Means'],
-          ['HON. CANDELARIA C. ISIDRO', 'Committee on Livelihood & Employment|Committee on Health & Sanitation|Committee on Tourism, History & Art'],
-          ['HON. AMELIA B. OCTAVIO', 'Committee on Social Services|Committee on Women, Family & VAWC / BCPC Senior Citizen|Committee on Barangay Affairs'],
-          ['HON. LEDNICKY M. BELMONTE III', 'Committee on Education|Committee on Solid Waste|Committee on Cleanliness & Beautification'],
-          ['HON. BRYAN M. DELA TORRE', 'Committee on Transportation|Committee on Games & Amusements|Committee on Trade & Industry'],
-          ['HON. VAN-EARL T. LOPEZ', 'SK Chairman|Committee on Youth & Sports Development'],
-          ['SUZETTE P. SANCHO', 'Barangay Secretary'],
-          ['HARLENE M. BERJA', 'Barangay Treasurer']
-        ];
+      const residencyOfficials = [
+        ['HON. REYMON V. SAMONTE', 'Punong Barangay'],
+        ['HON. ROMMEL B. CALZADA', 'Committee on Public Works & Infrastructure|Committee on Agriculture|Committee on Environmental Protection'],
+        ['HON. ROMEO D. CERENO', 'Committee on Peace and Order|Committee on Rules and Ethics|Committee on Bids and Award'],
+        ['HON. WENDELL N. RULLON', 'Committee on Finance & Appropriations|Committee on Revenue and Economic and Enterprise|Committee on Ways & Means'],
+        ['HON. CANDELARIA C. ISIDRO', 'Committee on Livelihood & Employment|Committee on Health & Sanitation|Committee on Tourism, History & Art'],
+        ['HON. AMELIA B. OCTAVIO', 'Committee on Social Services|Committee on Women, Family & VAWC / BCPC Senior Citizen|Committee on Barangay Affairs'],
+        ['HON. LEDNICKY M. BELMONTE III', 'Committee on Education|Committee on Solid Waste|Committee on Cleanliness & Beautification'],
+        ['HON. BRYAN M. DELA TORRE', 'Committee on Transportation|Committee on Games & Amusements|Committee on Trade & Industry'],
+        ['HON. VAN-EARL T. LOPEZ', 'SK Chairman|Committee on Youth & Sports Development'],
+        ['SUZETTE P. SANCHO', 'Barangay Secretary'],
+        ['HARLENE M. BERJA', 'Barangay Treasurer']
+      ];
 
-        const blank = '____________________';
+      const blank = '____________________';
 
-        printArea.innerHTML = `
+      printArea.innerHTML = `
         <div style="background:white; color:black; width:100%; box-sizing:border-box; padding:8px 18px; font-family:Arial,sans-serif;">
         ${buildOfficialHeaderHTML()}
 
@@ -2151,25 +2186,38 @@
         </div>
     `;
 
-        return;
+      return;
+    }
+
+    // Standard Official Certificate Body (Residency, Indigency, Clearance)
+    let bodyParagraphs = '';
+    if (docType === 'Certificate of Indigency' ||
+            docType === 'Certificate of Indigency (Scholarship)' ||
+            docType === 'Certificate of Indigency (Medical Assistance)') {
+      let indigencyPurposeText = purpose;
+      let indigencyClosingText = 'for whatever legal or humanitarian assistance it may serve.';
+
+      if (docType === 'Certificate of Indigency (Scholarship)') {
+        indigencyPurposeText = purpose || 'scholarship application';
+        indigencyClosingText = 'in support of the resident’s scholarship application.';
+      } else if (docType === 'Certificate of Indigency (Medical Assistance)') {
+        indigencyPurposeText = purpose || 'medical assistance';
+        indigencyClosingText = 'in support of the resident’s request for medical assistance.';
       }
 
-      // Standard Official Certificate Body (Residency, Indigency, Clearance)
-      let bodyParagraphs = '';
-      if (docType === 'Certificate of Indigency') {
-        bodyParagraphs = `
+      bodyParagraphs = `
     <p style="text-indent: 42px; margin-bottom: 18px;">
-    This is to certify that <strong>${name}</strong>, <strong>${age}</strong> years of age, <strong>${status}</strong>, Filipino citizen, is a bonafide resident of <strong>${address}</strong>.
+    This is to certify that <strong>${name}</strong>, <strong>${age}</strong> years of age, <strong>${status}</strong>, Filipino citizen, is a bona fide resident of <strong>${address}</strong>.
     </p>
     <p style="text-indent: 42px; margin-bottom: 18px;">
     This further certifies that the above-named person belongs to an <strong>indigent family</strong> in this Barangay whose household income is barely sufficient to meet their daily subsistence and basic needs.
     </p>
     <p style="text-indent: 42px; margin-bottom: 18px;">
-    This <strong>Certificate of Indigency</strong> is hereby issued upon the request of the interested party for <strong>${purpose}</strong> and for whatever legal or humanitarian assistance it may serve.
+    This <strong>${docType}</strong> is hereby issued upon the request of the interested party for <strong>${indigencyPurposeText}</strong> ${indigencyClosingText}
     </p>
     `;
-      } else if (docType === 'Barangay Clearance') {
-        bodyParagraphs = `
+    } else if (docType === 'Barangay Clearance') {
+      bodyParagraphs = `
     <p style="text-indent: 42px; margin-bottom: 18px;">
     This is to certify that <strong>${name}</strong>, <strong>${age}</strong> years of age, <strong>${status}</strong>, Filipino citizen, is a permanent and law-abiding resident of <strong>${address}</strong>.
     </p>
@@ -2182,9 +2230,9 @@
     `;
 
 
-              } else {
-        // Certificate of Residency
-        bodyParagraphs = `
+    } else {
+      // Certificate of Residency
+      bodyParagraphs = `
     <p style="text-indent: 42px; margin-bottom: 18px;">
     This is to certify that <strong>${name}</strong>, <strong>${age}</strong> years of age, <strong>${status}</strong>, Filipino citizen, is a bona fide and permanent resident of <strong>${address}</strong>.
     </p>
@@ -2195,9 +2243,9 @@
     This <strong>Certificate of Residency</strong> is issued upon the request of the above-named resident for <strong>${purpose}</strong> and for all legal intents and purposes it may serve.
     </p>
     `;
-      }
+    }
 
-      printArea.innerHTML = `
+    printArea.innerHTML = `
 
             <!-- Subtle Center Watermark inside Printable Certificate -->
     <img src="pinya_logo.jpg" onerror="this.onerror=null; this.src=window.PINYA_LOGO_SVG;" alt="" style="position: absolute; top: 54%; left: 50%; transform: translate(-50%, -50%); width: 340px; height: 340px; object-fit: contain; opacity: 0.08; pointer-events: none; z-index: 0;" />
@@ -2242,62 +2290,62 @@
     </div>
     </div>
     `;
-    };
+  };
 
-    window.printAndLogCertificate = async function() {
-      if (!window.appState.isAdmin) {
-        showToast('Only administrators can print documents.', 'error');
-        return;
+  window.printAndLogCertificate = async function() {
+    if (!window.appState.isAdmin) {
+      showToast('Only administrators can print documents.', 'error');
+      return;
+    }
+    const docType = window.appState.activeDocType;
+    const residentName = docType === 'Barangay Business Clearance'
+            ? document.getElementById('business-owner').value.trim() || 'Business Owner'
+            : document.getElementById('cert-input-name').value.trim() || 'Resident';
+    const purpose = document.getElementById('cert-input-purpose').value.trim() || 'Official Requirement';
+    const controlNo = document.getElementById('cert-input-or').value.trim() || `BP-2026-${Date.now().toString().slice(-3)}`;
+    const dateIssued = document.getElementById('cert-input-date').value || new Date().toISOString().split('T')[0];
+
+    // Log to the server's certificate history before printing
+    const result = await api('/api/certificates', 'POST', {
+      controlNo,
+      residentName,
+      docType,
+      purpose,
+      paperSize: window.appState.paperSize,
+      dateIssued
+    });
+    if (!result.success) {
+      // A 401 means the admin session ended: return to the public view instead of leaving documents open.
+      const session = await api('/api/session');
+      if (session.role !== 'admin') {
+        window.appState.isAdmin = false;
+        closeCertificateModal();
+        await loadFromServer();
+        navigate('dashboard');
       }
-      const docType = window.appState.activeDocType;
-      const residentName = docType === 'Barangay Business Clearance'
-    ? document.getElementById('business-owner').value.trim() || 'Business Owner'
-    : document.getElementById('cert-input-name').value.trim() || 'Resident';
-      const purpose = document.getElementById('cert-input-purpose').value.trim() || 'Official Requirement';
-      const controlNo = document.getElementById('cert-input-or').value.trim() || `BP-2026-${Date.now().toString().slice(-3)}`;
-      const dateIssued = document.getElementById('cert-input-date').value || new Date().toISOString().split('T')[0];
+      showToast(result.message || 'Could not log this certificate.', 'error');
+      return;
+    }
+    if (window.appState.isAdmin) await loadFromServer();
+    renderDashboard();
+    renderDocumentsSection();
+    showToast(`Logged ${docType} (${window.appState.paperSize}) — Opening Print Dialog...`);
 
-      // Log to the server's certificate history before printing
-      const result = await api('/api/certificates', 'POST', {
-        controlNo,
-        residentName,
-        docType,
-        purpose,
-        paperSize: window.appState.paperSize,
-        dateIssued
-      });
-      if (!result.success) {
-        // A 401 means the admin session ended: return to the public view instead of leaving documents open.
-        const session = await api('/api/session');
-        if (session.role !== 'admin') {
-          window.appState.isAdmin = false;
-          closeCertificateModal();
-          await loadFromServer();
-          navigate('dashboard');
-        }
-        showToast(result.message || 'Could not log this certificate.', 'error');
-        return;
-      }
-      if (window.appState.isAdmin) await loadFromServer();
-      renderDashboard();
-      renderDocumentsSection();
-      showToast(`Logged ${docType} (${window.appState.paperSize}) — Opening Print Dialog...`);
+    setTimeout(() => {
+      window.print();
+    }, 250);
+  };
 
-      setTimeout(() => {
-        window.print();
-      }, 250);
-    };
+  // ==================== FACILITIES, EQUIPMENT & APPOINTMENTS ====================
+  window.renderFacilitiesGrid = function(searchTerm = '') {
+    const grid = document.getElementById('facilities-grid');
+    const term = searchTerm.trim().toLowerCase();
+    const filtered = window.appState.facilities.filter(f =>
+            f.name.toLowerCase().includes(term) ||
+            f.category.toLowerCase().includes(term)
+    );
 
-    // ==================== FACILITIES, EQUIPMENT & APPOINTMENTS ====================
-    window.renderFacilitiesGrid = function(searchTerm = '') {
-      const grid = document.getElementById('facilities-grid');
-      const term = searchTerm.trim().toLowerCase();
-      const filtered = window.appState.facilities.filter(f =>
-        f.name.toLowerCase().includes(term) ||
-        f.category.toLowerCase().includes(term)
-      );
-
-      grid.innerHTML = filtered.map(f => `
+    grid.innerHTML = filtered.map(f => `
     <div class="bg-white/95 border border-border-warm rounded-3xl overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
     <div class="h-36 bg-beige/75 flex items-center justify-center text-5xl select-none border-b border-border-warm">
     ${escapeHtml(f.icon)}
@@ -2317,11 +2365,11 @@
     </div>
     </div>
     `).join('');
-    };
+  };
 
-    function renderEquipmentAndAppointments() {
-      const eqList = document.getElementById('equipment-inventory-list');
-      eqList.innerHTML = window.appState.equipment.map(eq => `
+  function renderEquipmentAndAppointments() {
+    const eqList = document.getElementById('equipment-inventory-list');
+    eqList.innerHTML = window.appState.equipment.map(eq => `
     <div class="py-3 flex items-center justify-between gap-3">
     <div>
     <div class="font-semibold text-sm text-ink-dark">${escapeHtml(eq.name)}</div>
@@ -2335,19 +2383,19 @@
     </div>
     `).join('');
 
-      const appList = document.getElementById('appointments-list');
-      if (window.appState.appointments.length === 0) {
-        appList.innerHTML = `<p class="text-xs text-ink-muted py-4 text-center">No facility or equipment appointments scheduled.</p>`;
-        return;
-      }
+    const appList = document.getElementById('appointments-list');
+    if (window.appState.appointments.length === 0) {
+      appList.innerHTML = `<p class="text-xs text-ink-muted py-4 text-center">No facility or equipment appointments scheduled.</p>`;
+      return;
+    }
 
-      appList.innerHTML = window.appState.appointments.map(app => {
-        const statusColor = app.status === 'Approved'
-          ? 'bg-emerald-100 text-emerald-800'
-          : app.status === 'Returned'
-            ? 'bg-neutral-200 text-neutral-700'
-            : 'bg-amber-100 text-amber-800';
-        return `
+    appList.innerHTML = window.appState.appointments.map(app => {
+      const statusColor = app.status === 'Approved'
+              ? 'bg-emerald-100 text-emerald-800'
+              : app.status === 'Returned'
+                      ? 'bg-neutral-200 text-neutral-700'
+                      : 'bg-amber-100 text-amber-800';
+      return `
     <div class="p-3.5 rounded-2xl bg-cream/80 border border-border-warm space-y-1.5">
     <div class="flex items-center justify-between gap-2">
     <span class="font-bold text-xs sm:text-sm text-ink-dark">${escapeHtml(app.item)} (Qty: ${app.qty})</span>
@@ -2363,159 +2411,159 @@
             ` : ''}
     </div>
     `;
-      }).join('');
+    }).join('');
+  }
+
+  function updateFacilityBookingGuidance() {
+    const select = document.getElementById('book-item');
+    const qty = document.getElementById('book-qty');
+    const guidance = document.getElementById('facility-booking-guidance');
+    const facilityName = select.value.startsWith('Facility: ')
+            ? select.value.slice('Facility: '.length)
+            : '';
+    const rule = FACILITY_BOOKING_RULES[facilityName];
+    if (rule) {
+      qty.min = String(rule.min);
+      qty.max = String(rule.max);
+      qty.value = String(Math.max(rule.min, Math.min(rule.max, parseInt(qty.value, 10) || rule.min)));
+      guidance.textContent = rule.guidance;
+    } else {
+      qty.min = '1';
+      qty.max = '100';
+      qty.value = String(Math.max(1, Math.min(100, parseInt(qty.value, 10) || 1)));
+      guidance.textContent = 'Equipment requests are subject to available stock and barangay approval.';
+    }
+  }
+
+  document.getElementById('book-item').addEventListener('change', updateFacilityBookingGuidance);
+
+  window.openBookingModal = function() {
+    document.getElementById('book-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('booking-modal').classList.remove('hidden');
+    updateFacilityBookingGuidance();
+  };
+
+  window.openBookingModalWithItem = function(itemLabel) {
+    openBookingModal();
+    const select = document.getElementById('book-item');
+    for (let opt of select.options) {
+      if (opt.value === itemLabel) {
+        select.value = itemLabel;
+        break;
+      }
+    }
+    updateFacilityBookingGuidance();
+  };
+
+  window.closeBookingModal = function() {
+    document.getElementById('booking-modal').classList.add('hidden');
+  };
+
+  window.submitBooking = async function(e) {
+    e.preventDefault();
+    const residentName = document.getElementById('book-resident').value.trim();
+    const item = document.getElementById('book-item').value;
+    const qty = parseInt(document.getElementById('book-qty').value, 10) || 1;
+    const date = document.getElementById('book-date').value;
+    const purpose = document.getElementById('book-purpose').value.trim();
+    const facilityName = item.startsWith('Facility: ') ? item.slice('Facility: '.length) : '';
+    const rule = FACILITY_BOOKING_RULES[facilityName];
+    if (rule && (qty < rule.min || qty > rule.max)) {
+      showToast(`Guest count for ${facilityName} must be ${rule.min}${rule.min !== rule.max ? `–${rule.max}` : ''}.`, 'error');
+      return;
+    }
+    if (facilityName === 'Healthcare Center') {
+      showToast('Healthcare Center requests are pending confirmation of the designated appointment day.')
     }
 
-    function updateFacilityBookingGuidance() {
-      const select = document.getElementById('book-item');
-      const qty = document.getElementById('book-qty');
-      const guidance = document.getElementById('facility-booking-guidance');
-      const facilityName = select.value.startsWith('Facility: ')
-        ? select.value.slice('Facility: '.length)
-        : '';
-      const rule = FACILITY_BOOKING_RULES[facilityName];
-      if (rule) {
-        qty.min = String(rule.min);
-        qty.max = String(rule.max);
-        qty.value = String(Math.max(rule.min, Math.min(rule.max, parseInt(qty.value, 10) || rule.min)));
-        guidance.textContent = rule.guidance;
-      } else {
-        qty.min = '1';
-        qty.max = '100';
-        qty.value = String(Math.max(1, Math.min(100, parseInt(qty.value, 10) || 1)));
-        guidance.textContent = 'Equipment requests are subject to available stock and barangay approval.';
-      }
+    const result = await api('/api/appointments', 'POST', { residentName, item, qty, date, purpose });
+    if (!result.success) {
+      showToast(result.message || 'Could not submit the appointment.', 'error');
+      return;
     }
+    await loadFromServer();
+    closeBookingModal();
+    renderDashboard();
+    renderEquipmentAndAppointments();
+    showToast('Appointment submitted! Barangay staff will prepare your request.');
+  };
 
-    document.getElementById('book-item').addEventListener('change', updateFacilityBookingGuidance);
-
-    window.openBookingModal = function() {
-      document.getElementById('book-date').value = new Date().toISOString().split('T')[0];
-      document.getElementById('booking-modal').classList.remove('hidden');
-      updateFacilityBookingGuidance();
-    };
-
-    window.openBookingModalWithItem = function(itemLabel) {
-      openBookingModal();
-      const select = document.getElementById('book-item');
-      for (let opt of select.options) {
-        if (opt.value === itemLabel) {
-          select.value = itemLabel;
-          break;
-        }
-      }
-      updateFacilityBookingGuidance();
-    };
-
-    window.closeBookingModal = function() {
-      document.getElementById('booking-modal').classList.add('hidden');
-    };
-
-    window.submitBooking = async function(e) {
-      e.preventDefault();
-      const residentName = document.getElementById('book-resident').value.trim();
-      const item = document.getElementById('book-item').value;
-      const qty = parseInt(document.getElementById('book-qty').value, 10) || 1;
-      const date = document.getElementById('book-date').value;
-      const purpose = document.getElementById('book-purpose').value.trim();
-      const facilityName = item.startsWith('Facility: ') ? item.slice('Facility: '.length) : '';
-      const rule = FACILITY_BOOKING_RULES[facilityName];
-      if (rule && (qty < rule.min || qty > rule.max)) {
-        showToast(`Guest count for ${facilityName} must be ${rule.min}${rule.min !== rule.max ? `–${rule.max}` : ''}.`, 'error');
-        return;
-      }
-      if (facilityName === 'Healthcare Center') {
-        showToast('Healthcare Center requests are pending confirmation of the designated appointment day.')
-      }
-
-      const result = await api('/api/appointments', 'POST', { residentName, item, qty, date, purpose });
-      if (!result.success) {
-        showToast(result.message || 'Could not submit the appointment.', 'error');
-        return;
-      }
+  window.updateAppointmentStatus = async function(appIdTarget, newStatus) {
+    const result = await api(`/api/appointments/${encodeURIComponent(appIdTarget)}/status`, 'PUT', { status: newStatus });
+    if (!result.success) {
+      const session = await api('/api/session');
+      window.appState.isAdmin = session.role === 'admin';
       await loadFromServer();
-      closeBookingModal();
-      renderDashboard();
-      renderEquipmentAndAppointments();
-      showToast('Appointment submitted! Barangay staff will prepare your request.');
-    };
+      showToast(result.message || 'Could not update the appointment.', 'error');
+      return;
+    }
+    await loadFromServer();
+    showToast(`Appointment marked as ${newStatus}.`);
+  };
 
-    window.updateAppointmentStatus = async function(appIdTarget, newStatus) {
-      const result = await api(`/api/appointments/${encodeURIComponent(appIdTarget)}/status`, 'PUT', { status: newStatus });
-      if (!result.success) {
-        const session = await api('/api/session');
-        window.appState.isAdmin = session.role === 'admin';
-        await loadFromServer();
-        showToast(result.message || 'Could not update the appointment.', 'error');
-        return;
-      }
-      await loadFromServer();
-      showToast(`Appointment marked as ${newStatus}.`);
-    };
+  window.openEquipmentModal = function() {
+    document.getElementById('equipment-modal').classList.remove('hidden');
+  };
+  window.closeEquipmentModal = function() {
+    document.getElementById('equipment-modal').classList.add('hidden');
+  };
+  window.submitNewEquipment = async function(e) {
+    e.preventDefault();
+    const name = document.getElementById('eq-name').value.trim();
+    const total = parseInt(document.getElementById('eq-total').value, 10) || 1;
+    const condition = document.getElementById('eq-condition').value;
 
-    window.openEquipmentModal = function() {
-      document.getElementById('equipment-modal').classList.remove('hidden');
-    };
-    window.closeEquipmentModal = function() {
-      document.getElementById('equipment-modal').classList.add('hidden');
-    };
-    window.submitNewEquipment = async function(e) {
-      e.preventDefault();
-      const name = document.getElementById('eq-name').value.trim();
-      const total = parseInt(document.getElementById('eq-total').value, 10) || 1;
-      const condition = document.getElementById('eq-condition').value;
+    window.appState.equipment.push({
+      id: 'eq-' + Date.now(),
+      name,
+      total,
+      available: total,
+      condition
+    });
+    await saveCollectionToDb('equipment', window.appState.equipment);
+    closeEquipmentModal();
+    renderEquipmentAndAppointments();
+    showToast('New equipment added to inventory.');
+  };
 
-      window.appState.equipment.push({
-        id: 'eq-' + Date.now(),
-        name,
-        total,
-        available: total,
-        condition
-      });
-      await saveCollectionToDb('equipment', window.appState.equipment);
-      closeEquipmentModal();
-      renderEquipmentAndAppointments();
-      showToast('New equipment added to inventory.');
-    };
+  // ==================== ANNOUNCEMENTS ====================
+  window.openAnnouncementModal = function() {
+    document.getElementById('ann-date').value = new Date().toISOString().split('T')[0];
+    document.getElementById('announcement-modal').classList.remove('hidden');
+  };
+  window.closeAnnouncementModal = function() {
+    document.getElementById('announcement-modal').classList.add('hidden');
+  };
+  window.submitAnnouncement = async function(e) {
+    e.preventDefault();
+    const title = document.getElementById('ann-title').value.trim();
+    const rawDate = document.getElementById('ann-date').value;
+    const body = document.getElementById('ann-body').value.trim();
+    const date = new Date(rawDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
-    // ==================== ANNOUNCEMENTS ====================
-    window.openAnnouncementModal = function() {
-      document.getElementById('ann-date').value = new Date().toISOString().split('T')[0];
-      document.getElementById('announcement-modal').classList.remove('hidden');
-    };
-    window.closeAnnouncementModal = function() {
-      document.getElementById('announcement-modal').classList.add('hidden');
-    };
-    window.submitAnnouncement = async function(e) {
-      e.preventDefault();
-      const title = document.getElementById('ann-title').value.trim();
-      const rawDate = document.getElementById('ann-date').value;
-      const body = document.getElementById('ann-body').value.trim();
-      const date = new Date(rawDate + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    window.appState.announcements.unshift({
+      id: 'ann-' + Date.now(),
+      date,
+      title,
+      body
+    });
+    await saveCollectionToDb('announcements', window.appState.announcements);
+    closeAnnouncementModal();
+    renderDashboard();
+    showToast('Announcement published to Barangay Dashboard.');
+  };
+  window.deleteAnnouncement = async function(id) {
+    window.appState.announcements = window.appState.announcements.filter(a => a.id !== id);
+    await saveCollectionToDb('announcements', window.appState.announcements);
+    renderDashboard();
+    showToast('Announcement removed.');
+  };
 
-      window.appState.announcements.unshift({
-        id: 'ann-' + Date.now(),
-        date,
-        title,
-        body
-      });
-      await saveCollectionToDb('announcements', window.appState.announcements);
-      closeAnnouncementModal();
-      renderDashboard();
-      showToast('Announcement published to Barangay Dashboard.');
-    };
-    window.deleteAnnouncement = async function(id) {
-      window.appState.announcements = window.appState.announcements.filter(a => a.id !== id);
-      await saveCollectionToDb('announcements', window.appState.announcements);
-      renderDashboard();
-      showToast('Announcement removed.');
-    };
-
-    // ==================== ADMIN AUTH, RESIDENT ENROLLMENT & CHANGEABLE PASSWORD ====================
-    window.openAuthModal = function() {
-      const body = document.getElementById('auth-modal-body');
-      if (window.appState.isAdmin) {
-        body.innerHTML = `
+  // ==================== ADMIN AUTH, RESIDENT ENROLLMENT & CHANGEABLE PASSWORD ====================
+  window.openAuthModal = function() {
+    const body = document.getElementById('auth-modal-body');
+    if (window.appState.isAdmin) {
+      body.innerHTML = `
     <div class="space-y-4">
     <div class="p-4 rounded-2xl bg-beige/70 border border-border-warm">
     <div class="text-xs font-semibold text-warm-brown">Signed in as Permanent Admin</div>
@@ -2532,8 +2580,8 @@
     </div>
     </div>
     `;
-      } else {
-        body.innerHTML = `
+    } else {
+      body.innerHTML = `
     <form onsubmit="handleAdminLogin(event)" class="space-y-3.5">
     <div>
     <label class="block text-xs font-semibold text-ink-dark mb-1">Admin Username</label>
@@ -2548,56 +2596,56 @@
     </button>
     </form>
     `;
+    }
+    document.getElementById('auth-modal').classList.remove('hidden');
+  };
+
+  window.closeAuthModal = function() {
+    document.getElementById('auth-modal').classList.add('hidden');
+  };
+
+  window.handleAdminLogin = async function(e) {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (!data.success) {
+        showToast(data.message || 'Invalid admin username or password.', 'error');
+        return;
       }
-      document.getElementById('auth-modal').classList.remove('hidden');
-    };
-
-    window.closeAuthModal = function() {
-      document.getElementById('auth-modal').classList.add('hidden');
-    };
-
-    window.handleAdminLogin = async function(e) {
-      e.preventDefault();
-      const username = document.getElementById('login-username').value.trim();
-      const password = document.getElementById('login-password').value;
-
-      try {
-        const res = await fetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-        const data = await res.json();
-        if (!data.success) {
-          showToast(data.message || 'Invalid admin username or password.', 'error');
-          return;
-        }
-        window.appState.isAdmin = true;
-        closeAuthModal();
-        await loadFromServer(); // reload: admins receive the full records, not the public view
-        showToast('Welcome back, Barangay Administrator!');
-      } catch {
-        showServerHelp();
-        showToast('Could not reach the server. Please start it and try again.', 'error');
-      }
-    };
-
-    window.logoutAdmin = async function() {
-      await api('/api/admin/logout', 'POST');
-      window.appState.isAdmin = false;
-      window.appState.editingResidentId = null;
+      window.appState.isAdmin = true;
       closeAuthModal();
-      closeCertificateModal();
-      if (['admin', 'documents'].includes(window.appState.currentView)) window.appState.currentView = 'dashboard';
-      await loadFromServer(); // drop the admin-only records from memory
-      navigate('dashboard');
-      showToast('Switched to Public / Resident View.');
-    };
+      await loadFromServer(); // reload: admins receive the full records, not the public view
+      showToast('Welcome back, Barangay Administrator!');
+    } catch {
+      showServerHelp();
+      showToast('Could not reach the server. Please start it and try again.', 'error');
+    }
+  };
 
-    function renderAdminPortal() {
-      const container = document.getElementById('admin-portal-content');
-      if (!window.appState.isAdmin) {
-        container.innerHTML = `
+  window.logoutAdmin = async function() {
+    await api('/api/admin/logout', 'POST');
+    window.appState.isAdmin = false;
+    window.appState.editingResidentId = null;
+    closeAuthModal();
+    closeCertificateModal();
+    if (['admin', 'documents'].includes(window.appState.currentView)) window.appState.currentView = 'dashboard';
+    await loadFromServer(); // drop the admin-only records from memory
+    navigate('dashboard');
+    showToast('Switched to Public / Resident View.');
+  };
+
+  function renderAdminPortal() {
+    const container = document.getElementById('admin-portal-content');
+    if (!window.appState.isAdmin) {
+      container.innerHTML = `
     <div class="max-w-md mx-auto bg-white/95 border border-border-warm rounded-3xl p-7 sm:p-8 shadow-2xs space-y-5 mt-4">
     <div class="text-center space-y-2">
     <img src="pinya_logo.jpg" onerror="this.onerror=null; this.src=window.PINYA_LOGO_SVG;" alt="Seal" class="w-16 h-16 rounded-full mx-auto object-contain border border-border-warm bg-white p-0.5" />
@@ -2620,19 +2668,19 @@
     </form>
     </div>
     `;
-        return;
-      }
+      return;
+    }
 
-      const editingRes = window.appState.editingResidentId
-        ? window.appState.residents.find(r => r.id === window.appState.editingResidentId)
-        : null;
+    const editingRes = window.appState.editingResidentId
+            ? window.appState.residents.find(r => r.id === window.appState.editingResidentId)
+            : null;
 
-      const highestIdNumber = Math.max(0, ...window.appState.residents.map(r => parseInt(String(r.barangayId).split('-').pop(), 10) || 0));
-      const nextBrgyId = editingRes
-        ? editingRes.barangayId
-        : `BP-2026-${String(highestIdNumber + 1).padStart(4, '0')}`;
+    const highestIdNumber = Math.max(0, ...window.appState.residents.map(r => parseInt(String(r.barangayId).split('-').pop(), 10) || 0));
+    const nextBrgyId = editingRes
+            ? editingRes.barangayId
+            : `BP-2026-${String(highestIdNumber + 1).padStart(4, '0')}`;
 
-      container.innerHTML = `
+    container.innerHTML = `
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
     <div>
     <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-warm-brown mb-1">BARANGAY ADMINISTRATION</p>
@@ -2774,136 +2822,136 @@
     </div>
     </div>
     `;
-    }
+  }
 
-    window.saveResidentEnrollment = async function(e) {
-      e.preventDefault();
-      const fullName = document.getElementById('enroll-name').value.trim();
-      const barangayId = document.getElementById('enroll-brgyid').value.trim();
-      const birthdate = document.getElementById('enroll-birthdate').value;
-      const civilStatus = document.getElementById('enroll-status').value;
-      const contact = document.getElementById('enroll-contact').value.trim();
-      const address = document.getElementById('enroll-address').value.trim();
-      const familyHistory = document.getElementById('enroll-family').value.trim();
+  window.saveResidentEnrollment = async function(e) {
+    e.preventDefault();
+    const fullName = document.getElementById('enroll-name').value.trim();
+    const barangayId = document.getElementById('enroll-brgyid').value.trim();
+    const birthdate = document.getElementById('enroll-birthdate').value;
+    const civilStatus = document.getElementById('enroll-status').value;
+    const contact = document.getElementById('enroll-contact').value.trim();
+    const address = document.getElementById('enroll-address').value.trim();
+    const familyHistory = document.getElementById('enroll-family').value.trim();
 
-      let message;
-      if (window.appState.editingResidentId) {
-        const idx = window.appState.residents.findIndex(r => r.id === window.appState.editingResidentId);
-        if (idx !== -1) {
-          window.appState.residents[idx] = {
-            ...window.appState.residents[idx],
-            fullName, barangayId, birthdate, civilStatus, contact, address, familyHistory
-          };
-        }
-        window.appState.editingResidentId = null;
-        message = 'Resident profile updated in database.';
-      } else {
-        const newId = 'res-' + Date.now();
-        window.appState.residents.unshift({
-          id: newId,
-          barangayId,
-          fullName,
-          address,
-          birthdate,
-          civilStatus,
-          contact,
-          familyHistory
-        });
-        window.appState.selectedResidentId = newId;
-        message = `${fullName} successfully enrolled!`;
+    let message;
+    if (window.appState.editingResidentId) {
+      const idx = window.appState.residents.findIndex(r => r.id === window.appState.editingResidentId);
+      if (idx !== -1) {
+        window.appState.residents[idx] = {
+          ...window.appState.residents[idx],
+          fullName, barangayId, birthdate, civilStatus, contact, address, familyHistory
+        };
       }
-
-      try {
-        await saveCollectionToDb('residents', window.appState.residents);
-      } catch {
-        return; // the error toast was already shown and the server's copy reloaded
-      }
-      renderAll();
-      showToast(message);
-    };
-
-    window.editResidentFromAdmin = function(resId) {
-      window.appState.editingResidentId = resId;
-      navigate('admin');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.cancelEditResident = function() {
       window.appState.editingResidentId = null;
-      renderAdminPortal();
-    };
-
-    window.deleteResidentRecord = async function(resId) {
-      window.appState.residents = window.appState.residents.filter(r => r.id !== resId);
-      await saveCollectionToDb('residents', window.appState.residents);
-      renderAll();
-      showToast('Resident record deleted.');
-    };
-
-    window.changeAdminPassword = async function(e) {
-      e.preventDefault();
-      const curr = document.getElementById('pwd-current').value;
-      const next = document.getElementById('pwd-new').value;
-      const conf = document.getElementById('pwd-confirm').value;
-
-      if (next !== conf) {
-        showToast('New passwords do not match.', 'error');
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/admin/change-password', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ currentPassword: curr, newPassword: next })
-        });
-        const data = await res.json();
-        if (!data.success) {
-          showToast(data.message || 'Could not update the password.', 'error');
-          return;
-        }
-      } catch {
-        showToast('Could not reach the server. Please try again.', 'error');
-        return;
-      }
-
-      document.getElementById('pwd-current').value = '';
-      document.getElementById('pwd-new').value = '';
-      document.getElementById('pwd-confirm').value = '';
-      showToast('Permanent Admin password updated.');
-    };
-
-    window.openHelpModal = function() {
-      document.getElementById('help-modal').classList.remove('hidden');
-    };
-    window.closeHelpModal = function() {
-      document.getElementById('help-modal').classList.add('hidden');
-    };
-
-    // ==================== MASTER RENDER ====================
-    function renderAll() {
-      updateRoleUI();
-      renderDashboard();
-      renderResidentDirectoryList(document.getElementById('profile-filter-input')?.value || '');
-      renderSelectedResidentCard();
-      renderDocumentsSection();
-      renderFacilitiesGrid(document.getElementById('facility-search-input')?.value || '');
-      renderEquipmentAndAppointments();
-      renderAdminPortal();
+      message = 'Resident profile updated in database.';
+    } else {
+      const newId = 'res-' + Date.now();
+      window.appState.residents.unshift({
+        id: newId,
+        barangayId,
+        fullName,
+        address,
+        birthdate,
+        civilStatus,
+        contact,
+        familyHistory
+      });
+      window.appState.selectedResidentId = newId;
+      message = `${fullName} successfully enrolled!`;
     }
 
-    // Close search dropdown on outside click
-    document.addEventListener('click', (e) => {
-      const input = document.getElementById('global-search-input');
-      const dropdown = document.getElementById('global-search-dropdown');
-      if (input && dropdown && !input.contains(e.target) && !dropdown.contains(e.target)) {
-        dropdown.classList.add('hidden');
-      }
-    });
+    try {
+      await saveCollectionToDb('residents', window.appState.residents);
+    } catch {
+      return; // the error toast was already shown and the server's copy reloaded
+    }
+    renderAll();
+    showToast(message);
+  };
 
-    // Boot application
-    initDatabase();
-  </script>
+  window.editResidentFromAdmin = function(resId) {
+    window.appState.editingResidentId = resId;
+    navigate('admin');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.cancelEditResident = function() {
+    window.appState.editingResidentId = null;
+    renderAdminPortal();
+  };
+
+  window.deleteResidentRecord = async function(resId) {
+    window.appState.residents = window.appState.residents.filter(r => r.id !== resId);
+    await saveCollectionToDb('residents', window.appState.residents);
+    renderAll();
+    showToast('Resident record deleted.');
+  };
+
+  window.changeAdminPassword = async function(e) {
+    e.preventDefault();
+    const curr = document.getElementById('pwd-current').value;
+    const next = document.getElementById('pwd-new').value;
+    const conf = document.getElementById('pwd-confirm').value;
+
+    if (next !== conf) {
+      showToast('New passwords do not match.', 'error');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/admin/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: curr, newPassword: next })
+      });
+      const data = await res.json();
+      if (!data.success) {
+        showToast(data.message || 'Could not update the password.', 'error');
+        return;
+      }
+    } catch {
+      showToast('Could not reach the server. Please try again.', 'error');
+      return;
+    }
+
+    document.getElementById('pwd-current').value = '';
+    document.getElementById('pwd-new').value = '';
+    document.getElementById('pwd-confirm').value = '';
+    showToast('Permanent Admin password updated.');
+  };
+
+  window.openHelpModal = function() {
+    document.getElementById('help-modal').classList.remove('hidden');
+  };
+  window.closeHelpModal = function() {
+    document.getElementById('help-modal').classList.add('hidden');
+  };
+
+  // ==================== MASTER RENDER ====================
+  function renderAll() {
+    updateRoleUI();
+    renderDashboard();
+    renderResidentDirectoryList(document.getElementById('profile-filter-input')?.value || '');
+    renderSelectedResidentCard();
+    renderDocumentsSection();
+    renderFacilitiesGrid(document.getElementById('facility-search-input')?.value || '');
+    renderEquipmentAndAppointments();
+    renderAdminPortal();
+  }
+
+  // Close search dropdown on outside click
+  document.addEventListener('click', (e) => {
+    const input = document.getElementById('global-search-input');
+    const dropdown = document.getElementById('global-search-dropdown');
+    if (input && dropdown && !input.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+
+  // Boot application
+  initDatabase();
+</script>
 
 
 <style>
@@ -3160,7 +3208,7 @@
 
     // This script runs before the main module, so it carries its own escaper.
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => (
-      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+            { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
     ));
 
     function setModalOpen(isOpen) {
@@ -3258,9 +3306,9 @@
 
     // Restore a resident's view after a reload from the server's own session (nothing is kept in the browser).
     fetch('/api/resident/me')
-      .then(res => (res.ok ? res.json() : null))
-      .then(data => { if (data && data.success) renderResidentView(data); })
-      .catch(() => {});
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => { if (data && data.success) renderResidentView(data); })
+            .catch(() => {});
 
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
