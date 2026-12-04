@@ -3159,7 +3159,7 @@
   </div>
 </section>
 
-<!-- LOGIN MODAL (Ilagay bago magsara ang </body>) -->
+<!-- LOGIN MODAL -->
 <div id="residentLoginModal" class="bp-modal-backdrop" hidden>
   <div class="bp-modal-card" role="dialog" aria-modal="true" aria-labelledby="residentLoginTitle">
     <div class="bp-modal-header">
@@ -3206,7 +3206,6 @@
     const dashboard = document.getElementById('residentDashboard');
     const logoutBtn = document.getElementById('residentLogoutBtn');
 
-    // This script runs before the main module, so it carries its own escaper.
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => (
             { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
     ));
@@ -3304,7 +3303,7 @@
       }
     });
 
-    // Restore a resident's view after a reload from the server's own session (nothing is kept in the browser).
+    // restoring resident view
     fetch('/api/resident/me')
             .then(res => (res.ok ? res.json() : null))
             .then(data => { if (data && data.success) renderResidentView(data); })
