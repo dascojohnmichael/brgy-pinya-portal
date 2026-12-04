@@ -1809,7 +1809,7 @@
 
       printArea.innerHTML = `
     <div>
-    ${buildOfficialHeaderHTML()}
+    ${buildOfficialHeaderHTML(docType)}
     <div style="padding: 36px 24px; text-align: center;">
     <div style="font-family: 'Lora', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 28px;">
     BARANGAY RESIDENT IDENTIFICATION CARD
@@ -1912,8 +1912,8 @@
                       .replace(/'/g, '&#39;');
 
       const businessName = getBusiness('business-name');
-      const businessOwner = getBusiness('business-owner');
       const businessLocation = getBusiness('business-location');
+      const businessOwner = getBusiness('business-owner');
       const ownerAddress = getBusiness('business-owner-address');
 
       const officials = [
@@ -1930,8 +1930,13 @@
         ['HARLENE M. BERJA', 'Barangay Treasurer']
       ];
 
+
       printArea.innerHTML = `
-    <div style="background:white; color:black; width:100%; box-sizing:border-box; padding:8px 18px; font-family:Arial,sans-serif;"> ${buildOfficialHeaderHTML()}
+    <div style="background:white; color:black; width:100%; box-sizing:border-box; padding:8px 18px; font-family:Arial,sans-serif;">
+        ${buildOfficialHeaderHTML().replace(
+              'top: 45px; right: 40px; width: 110px; height: 107px;',
+              'top: 45px; right: 20px; width: 110px; height: 107px;'
+      )}
 
     <h2 style="text-align:center; font-family:Georgia,serif; font-size:20px; font-weight:bold; font-style:italic; text-decoration:underline; margin:18px 0 25px;"> BARANGAY BUSINESS CLEARANCE </h2>
     <div style="display:flex; gap:5px; min-height:195mm; align-items:stretch;">
@@ -2116,7 +2121,10 @@
 
       printArea.innerHTML = `
         <div style="background:white; color:black; width:100%; box-sizing:border-box; padding:8px 18px; font-family:Arial,sans-serif;">
-        ${buildOfficialHeaderHTML()}
+            ${buildOfficialHeaderHTML().replace(
+              'top: 45px; right: 40px; width: 110px; height: 107px;',
+              'top: 45px; right: 20px; width: 110px; height: 107px;'
+      )}
 
           <h2 style="text-align:center; font-family:Georgia,serif; font-size:20px; font-weight:bold; font-style:italic; text-decoration:underline; margin:18px 0 25px;">
           CERTIFICATE OF RESIDENCY
@@ -2148,9 +2156,9 @@
                     </div>
 
             <!-- RIGHT SIDE: CERTIFICATE OF RESIDENCY -->
-                <div style="width:70%; border:1px solid black; box-sizing:border-box; padding:16px 12px; font-family:Georgia,serif; font-size:12px; line-height:1.65; display:flex; flex-direction:column;">
+                <div style="width:70%; border:1px solid black; box-sizing:border-box; padding:16px 12px; font-family:'Lora',Georgia,serif; font-size:15px; line-height:1.85; display:flex; flex-direction:column;">
 
-                 <div style="font-weight:bold; margin-bottom:28px;">
+                 <div style="font-weight:normal; margin-bottom:28px;">
                   TO WHOM IT MAY CONCERN:
                  </div>
 
