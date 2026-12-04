@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Barangay Pinya — Profiling & Records System</title>
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+ <link rel="stylesheet" href="/tailwind.css" />
   <!-- Google Fonts: Inter, Playfair Display / Lora (formal serif), and Pacifico / Kaushan Script for "Office of the Punong Barangay" -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,11 +218,6 @@
           <span>Facilities & Equipment</span>
         </button>
 
-        <button type="button" id="openResidentLoginBtn" data-nav="resident" class="nav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium text-ink-dark/80 hover:bg-tan/50 transition-colors">
-          <svg class="w-4 h-4 text-warm-brown flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A9 9 0 1118.88 17.8M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <span id="resident-nav-label">Resident Login</span>
-        </button>
-
         <!-- Admin Portal Section (Highlighted when logged in as Admin) -->
         <div class="pt-3 mt-3 border-t border-border-warm">
           <div class="px-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Administration</div>
@@ -305,7 +300,7 @@
             <p class="text-sm sm:text-base text-ink-dark/80 leading-relaxed">A clean, organized, and accessible barangay for a stronger community. Purok 1 Brgy. Pinya, Labo, Camarines Norte.</p>
             <div class="mt-5 flex flex-wrap gap-2.5">
               <button onclick="navigate('documents')" class="px-4 py-2.5 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-sm font-medium transition-colors shadow-xs">
-                <span class="cert-cta-label">Request Certificate</span>
+                Request / Print Certificate
               </button>
               <button onclick="navigate('facilities')" class="px-4 py-2.5 rounded-xl bg-white/90 hover:bg-white text-ink-dark border border-border-warm text-sm font-medium transition-colors">
                 Reserve Facility / Equipment
@@ -515,6 +510,7 @@
                   Prepare & Print
                 </button>
               </div>
+            </div>
 
             <!-- Template 5: Barangay Business Clearance -->
             <div class="flex items-center justify-between p-4 rounded-2xl bg-cream/70 border border-border-warm hover:border-warm-brown/50 transition-all">
@@ -648,58 +644,6 @@
       </section>
 
       <!-- ==================== VIEW 5: ADMIN PORTAL (RESIDENT ENROLLMENT & PASSWORD SETTINGS) ==================== -->
-      <!-- ==================== VIEW: RESIDENT PORTAL ==================== -->
-      <section id="view-resident" class="hidden space-y-6">
-        <section id="residentDashboard" class="bp-resident-panel" hidden>
-  <div class="bp-resident-topbar">
-    <div>
-      <span class="bp-badge">Resident Portal</span>
-      <h2 id="resWelcomeName">Welcome, Resident</h2>
-      <p id="resMetaInfo">Resident ID • Civil Status • Gender</p>
-    </div>
-    <button type="button" id="residentLogoutBtn" class="bp-btn-secondary">Sign Out</button>
-  </div>
-
-  <div class="bp-resident-grid">
-    <div class="bp-card">
-      <h3>RBI & Profile Details</h3>
-      <dl id="resProfileList"></dl>
-    </div>
-
-    <div class="bp-card">
-      <h3>Return Alerts & Bookings</h3>
-      <ul id="resBookingsList" class="bp-list"></ul>
-    </div>
-
-    <div class="bp-card">
-      <h3>Certificates & Clearances</h3>
-      <ul id="resCertificatesList" class="bp-list"></ul>
-    </div>
-
-    <div class="bp-card bp-request-card">
-      <h3>Request a Certificate / Document</h3>
-      <p class="bp-request-help">Send a request to the Barangay. An administrator will review it and prepare your document for pickup.</p>
-      <form id="resRequestForm">
-        <label for="resRequestDoc">Document</label>
-        <select id="resRequestDoc" required>
-          <option value="Certificate of Residency">Certificate of Residency</option>
-          <option value="Certificate of Indigency">Certificate of Indigency</option>
-          <option value="Barangay Clearance">Barangay Clearance</option>
-          <option value="Barangay Identification Card">Barangay Identification Card (ID)</option>
-          <option value="Barangay Business Clearance">Barangay Business Clearance</option>
-        </select>
-        <label for="resRequestPurpose">Purpose</label>
-        <input type="text" id="resRequestPurpose" maxlength="200" required placeholder="e.g., Employment, Scholarship, Medical assistance" />
-        <button type="submit" class="bp-btn-primary">Submit Request</button>
-        <p id="resRequestMsg" class="bp-request-msg" role="status"></p>
-      </form>
-      <h4 class="bp-request-sub">My Requests</h4>
-      <ul id="resRequestsList" class="bp-list"></ul>
-    </div>
-  </div>
-</section>
-      </section>
-
       <section id="view-admin" class="hidden space-y-6">
         <div id="admin-portal-content">
           <!-- Rendered dynamically: Login prompt if logged out, or Full Admin Dashboard if logged in -->
@@ -1099,7 +1043,7 @@
   };
 
   // ==================== SERVER PERSISTENCE LAYER ====================
-  const COLLECTION_KEYS = ['residents', 'announcements', 'facilities', 'equipment', 'certHistory', 'resolutions', 'appointments', 'certRequests'];
+  const COLLECTION_KEYS = ['residents', 'announcements', 'facilities', 'equipment', 'certHistory', 'resolutions', 'appointments'];
 
   // Every server call goes through here. It always resolves; failures come back as { success: false }.
   async function api(url, method = 'GET', body) {
@@ -1219,17 +1163,13 @@
   window.navigate = function(viewName) {
     // Documents (preparing and printing certificates) is admin-only.
     if (viewName === 'documents' && !window.appState.isAdmin) {
-      if (window.appState.currentView === 'documents') window.appState.currentView = 'dashboard';
-      if (window.currentResidentName) {
-        navigate('resident'); // signed-in resident: straight to the request form
-      } else {
-        showToast('Please sign in as a resident to request a certificate or document.', 'error');
-        if (window.openResidentLogin) window.openResidentLogin();
-      }
-      return;
+      showToast('Documents are for barangay administrators only. Please sign in.', 'error');
+      openAuthModal();
+      if (window.appState.currentView !== 'documents') return;
+      viewName = 'dashboard';
     }
     window.appState.currentView = viewName;
-    ['dashboard', 'profile', 'documents', 'facilities', 'resident', 'admin'].forEach(v => {
+    ['dashboard', 'profile', 'documents', 'facilities', 'admin'].forEach(v => {
       const el = document.getElementById(`view-${v}`);
       if (!el) return;
 
@@ -1286,8 +1226,7 @@
     const btnAddEq = document.getElementById('btn-add-equipment');
 
     const docsNav = document.querySelector('[data-nav="documents"] span');
-    document.querySelectorAll('.cert-cta-label').forEach(el => { el.textContent = isAdmin ? 'Print Certificate' : 'Request Certificate'; });
-    if (docsNav) docsNav.textContent = isAdmin ? 'Documents' : 'Request a Document';
+    if (docsNav) docsNav.textContent = isAdmin ? 'Documents' : 'Documents (Admin only)';
 
     if (isAdmin) {
       if (rolePill) {
@@ -1297,8 +1236,7 @@
       if (headerRoleText) headerRoleText.textContent = 'Admin (Active)';
       if (mobileRoleLabel) mobileRoleLabel.textContent = 'Admin';
       if (adminBadge) {
-        const pendingCount = window.appState.appointments.filter(a => a.status === 'Pending').length + window.appState.certRequests.filter(r => r.status === 'Pending').length;
-        adminBadge.textContent = pendingCount ? `${pendingCount} pending` : 'Unlocked';
+        adminBadge.textContent = 'Unlocked';
         adminBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-warm-brown text-white font-medium';
       }
       if (btnNewAnn) btnNewAnn.classList.remove('hidden');
@@ -1707,7 +1645,6 @@
   };
 
   window.closeCertificateModal = function() {
-    window.appState.activeRequestId = null;
     document.getElementById('certificate-modal').classList.add('hidden');
   };
 
@@ -2327,8 +2264,7 @@
         docType,
         purpose,
         paperSize: window.appState.paperSize,
-        dateIssued,
-        requestId: window.appState.activeRequestId || undefined
+        dateIssued
       });
       if (!result.success) {
         // A 401 means the admin session ended: return to the public view instead of leaving documents open.
@@ -2342,7 +2278,6 @@
         showToast(result.message || 'Could not log this certificate.', 'error');
         return;
       }
-      window.appState.activeRequestId = null;
       if (window.appState.isAdmin) await loadFromServer();
       renderDashboard();
       renderDocumentsSection();
@@ -2411,9 +2346,7 @@
           ? 'bg-emerald-100 text-emerald-800'
           : app.status === 'Returned'
             ? 'bg-neutral-200 text-neutral-700'
-            : app.status === 'Declined'
-              ? 'bg-red-100 text-red-800'
-              : 'bg-amber-100 text-amber-800';
+            : 'bg-amber-100 text-amber-800';
         return `
     <div class="p-3.5 rounded-2xl bg-cream/80 border border-border-warm space-y-1.5">
     <div class="flex items-center justify-between gap-2">
@@ -2425,8 +2358,7 @@
     ${window.appState.isAdmin ? `
               <div class="pt-1.5 flex gap-2">
                 ${app.status === 'Pending' ? `<button onclick="updateAppointmentStatus('${app.id}', 'Approved')" class="px-2.5 py-1 rounded-lg bg-warm-brown text-white text-[11px] font-medium">Approve</button>` : ''}
-                ${app.status === 'Approved' ? `<button onclick="updateAppointmentStatus('${app.id}', 'Returned')" class="px-2.5 py-1 rounded-lg bg-beige border border-border-warm text-ink-dark text-[11px] font-medium">Mark Returned</button>` : ''}
-                ${(app.status === 'Pending' || app.status === 'Approved') ? `<button onclick="updateAppointmentStatus('${app.id}', 'Declined')" class="px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-red-800 text-[11px] font-medium">Decline</button>` : ''}
+                ${app.status !== 'Returned' ? `<button onclick="updateAppointmentStatus('${app.id}', 'Returned')" class="px-2.5 py-1 rounded-lg bg-beige border border-border-warm text-ink-dark text-[11px] font-medium">Mark Returned</button>` : ''}
               </div>
             ` : ''}
     </div>
@@ -2458,14 +2390,6 @@
     document.getElementById('book-item').addEventListener('change', updateFacilityBookingGuidance);
 
     window.openBookingModal = function() {
-      // A signed-in resident can only request for themselves; the server enforces the same.
-      const nameInput = document.getElementById('book-resident');
-      if (window.currentResidentName) {
-        nameInput.value = window.currentResidentName;
-        nameInput.readOnly = true;
-      } else {
-        nameInput.readOnly = false;
-      }
       document.getElementById('book-date').value = new Date().toISOString().split('T')[0];
       document.getElementById('booking-modal').classList.remove('hidden');
       updateFacilityBookingGuidance();
@@ -2513,8 +2437,7 @@
       closeBookingModal();
       renderDashboard();
       renderEquipmentAndAppointments();
-      showToast('Request submitted. It is pending until a barangay administrator accepts it.');
-      window.dispatchEvent(new CustomEvent('booking-submitted'));
+      showToast('Appointment submitted! Barangay staff will prepare your request.');
     };
 
     window.updateAppointmentStatus = async function(appIdTarget, newStatus) {
@@ -2671,83 +2594,6 @@
       showToast('Switched to Public / Resident View.');
     };
 
-    // Admin-only queue: residents can only submit requests, an administrator accepts or declines them here.
-    function renderCertRequestRows() {
-      const open = window.appState.certRequests.filter(r => r.status === 'Pending' || r.status === 'Approved');
-      if (!open.length) return '';
-      return `
-        <div class="pt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-warm-brown">Document requests</div>
-        ${open.map(r => `
-        <div class="p-3.5 rounded-2xl bg-cream/80 border border-border-warm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="min-w-0 space-y-0.5">
-            <div class="font-bold text-sm text-ink-dark">${escapeHtml(r.docType)} <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${r.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(r.status)}</span></div>
-            <div class="text-xs text-ink-muted">Requested by <strong class="text-ink-dark">${escapeHtml(r.residentName)}</strong> • ${escapeHtml(r.dateRequested)}</div>
-            <div class="text-xs text-ink-muted">Purpose: ${escapeHtml(r.purpose)}</div>
-          </div>
-          <div class="flex gap-2 flex-shrink-0">
-            ${r.status === 'Pending'
-              ? `<button onclick="updateCertRequestStatus('${escapeHtml(r.id)}', 'Approved')" class="px-3.5 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs font-semibold">Accept</button>`
-              : `<button onclick="startCertRequest('${escapeHtml(r.id)}')" class="px-3.5 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs font-semibold">Prepare &amp; Print</button>`}
-            <button onclick="updateCertRequestStatus('${escapeHtml(r.id)}', 'Declined')" class="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold hover:bg-red-100">Decline</button>
-          </div>
-        </div>`).join('')}`;
-    }
-
-    window.updateCertRequestStatus = async function(id, status) {
-      const note = status === 'Declined' ? (prompt('Reason for declining (optional, the resident will see this):') ?? null) : '';
-      if (note === null) return; // admin cancelled
-      const result = await api(`/api/certificate-requests/${encodeURIComponent(id)}/status`, 'PUT', { status, note });
-      if (!result.success) {
-        const session = await api('/api/session');
-        window.appState.isAdmin = session.role === 'admin';
-        await loadFromServer();
-        showToast(result.message || 'Could not update the request.', 'error');
-        return;
-      }
-      await loadFromServer();
-      showToast(status === 'Approved' ? 'Request accepted. Use Prepare & Print to issue the document.' : `Request ${status.toLowerCase()}.`);
-    };
-
-    // Opens the document editor for an accepted request, filled with the resident's details.
-    window.startCertRequest = function(id) {
-      const req = window.appState.certRequests.find(r => r.id === id);
-      if (!req) return;
-      navigate('documents');
-      openCertificateEditorWithResident(req.docType, req.residentId);
-      document.getElementById('cert-input-purpose').value = req.purpose;
-      updateCertificatePreview();
-      window.appState.activeRequestId = req.id;
-    };
-
-    function renderPendingRequestsPanel() {
-      const pending = window.appState.appointments.filter(a => a.status === 'Pending');
-      const certOpen = window.appState.certRequests.filter(r => r.status === 'Pending').length;
-      const certRows = renderCertRequestRows();
-      const rows = (pending.length || certRows) ? (certRows + (pending.length ? '<div class="pt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-warm-brown">Facility and equipment requests</div>' : '') + pending.map(a => `
-        <div class="p-3.5 rounded-2xl bg-cream/80 border border-border-warm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="min-w-0 space-y-0.5">
-            <div class="font-bold text-sm text-ink-dark">${escapeHtml(String(a.item).replace(/^(Facility|Equipment): /, ''))} <span class="font-normal text-ink-muted">(${/^Facility: /.test(a.item) ? 'Guests' : 'Qty'}: ${escapeHtml(a.qty)})</span></div>
-            <div class="text-xs text-ink-muted">Requested by <strong class="text-ink-dark">${escapeHtml(a.residentName)}</strong> • Date: ${escapeHtml(a.date)}</div>
-            <div class="text-xs text-ink-muted">Purpose: ${escapeHtml(a.purpose)}</div>
-          </div>
-          <div class="flex gap-2 flex-shrink-0">
-            <button onclick="updateAppointmentStatus('${escapeHtml(a.id)}', 'Approved')" class="px-3.5 py-2 rounded-xl bg-warm-brown hover:bg-warm-brown-dark text-white text-xs font-semibold">Accept</button>
-            <button onclick="updateAppointmentStatus('${escapeHtml(a.id)}', 'Declined')" class="px-3.5 py-2 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-semibold hover:bg-red-100">Decline</button>
-          </div>
-        </div>`).join('')) : '<p class="text-xs text-ink-muted py-3 text-center">No pending requests. New document, facility and equipment requests will appear here.</p>';
-      return `
-    <div class="bg-white/95 border border-border-warm rounded-3xl p-6 shadow-2xs space-y-4">
-      <div class="flex items-center justify-between gap-3 pb-3 border-b border-border-warm">
-        <div>
-          <h3 class="font-bold text-lg text-ink-dark">Pending Requests</h3>
-          <p class="text-xs text-ink-muted">Residents can only submit requests. Accept or decline them here, then print accepted documents.</p>
-        </div>
-        <span class="px-3 py-1 rounded-full text-xs font-bold ${(pending.length + certOpen) ? 'bg-amber-100 text-amber-800' : 'bg-beige text-ink-muted'}">${pending.length + certOpen} pending</span>
-      </div>
-      <div class="space-y-3">${rows}</div>
-    </div>`;
-    }
-
     function renderAdminPortal() {
       const container = document.getElementById('admin-portal-content');
       if (!window.appState.isAdmin) {
@@ -2797,8 +2643,6 @@
     Logout Admin
     </button>
     </div>
-
-    ${renderPendingRequestsPanel()}
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <!-- Left 2 Cols: Resident Enrollment Form -->
@@ -3151,13 +2995,6 @@
     cursor: pointer;
   }
 
-  .bp-request-help { font-size: 0.8rem; color: #6b5a4a; margin: 0 0 0.75rem; }
-  .bp-request-card form { display: grid; gap: 0.4rem; }
-  .bp-request-card label { font-size: 0.75rem; font-weight: 600; color: #3b2d22; }
-  .bp-request-card select, .bp-request-card input { padding: 0.55rem 0.7rem; border-radius: 10px; border: 1px solid #dfd4c0; background: #fffdf8; font: inherit; font-size: 0.85rem; }
-  .bp-request-card .bp-btn-primary { margin-top: 0.4rem; }
-  .bp-request-msg { font-size: 0.8rem; min-height: 1.1rem; margin: 0.2rem 0 0; }
-  .bp-request-sub { margin: 1rem 0 0.4rem; font-size: 0.85rem; }
   .bp-resident-panel {
     margin: 1.5rem 0;
     padding: 1.5rem;
@@ -3242,7 +3079,37 @@
   }
 </style>
 
+<button type="button" id="openResidentLoginBtn" class="bp-btn-resident">
+  Resident Login
+</button>
 
+<section id="residentDashboard" class="bp-resident-panel" hidden>
+  <div class="bp-resident-topbar">
+    <div>
+      <span class="bp-badge">Resident Portal</span>
+      <h2 id="resWelcomeName">Welcome, Resident</h2>
+      <p id="resMetaInfo">Resident ID • Civil Status • Gender</p>
+    </div>
+    <button type="button" id="residentLogoutBtn" class="bp-btn-secondary">Sign Out</button>
+  </div>
+
+  <div class="bp-resident-grid">
+    <div class="bp-card">
+      <h3>RBI & Profile Details</h3>
+      <dl id="resProfileList"></dl>
+    </div>
+
+    <div class="bp-card">
+      <h3>Return Alerts & Bookings</h3>
+      <ul id="resBookingsList" class="bp-list"></ul>
+    </div>
+
+    <div class="bp-card">
+      <h3>Certificates & Clearances</h3>
+      <ul id="resCertificatesList" class="bp-list"></ul>
+    </div>
+  </div>
+</section>
 
 <!-- LOGIN MODAL (Ilagay bago magsara ang </body>) -->
 <div id="residentLoginModal" class="bp-modal-backdrop" hidden>
@@ -3329,9 +3196,6 @@
     function renderResidentView(payload) {
       const { resident, bookings = [], certificates = [] } = payload || {};
       if (!resident || !dashboard) return;
-      window.currentResidentName = resident.fullName;
-      const navLabel = document.getElementById('resident-nav-label');
-      if (navLabel) navLabel.textContent = 'My Resident Portal';
 
       dashboard.hidden = false;
       dashboard.removeAttribute('hidden');
@@ -3358,25 +3222,11 @@
         bookingsList.innerHTML = bookings.length
                 ? bookings.map((b) => `
             <li>
-              <strong>${escapeHtml(String(b.item || 'Booking').replace(/^(Facility|Equipment): /, ''))}${b.qty ? ` (${escapeHtml(b.qty)})` : ''}</strong>
-              <span>${escapeHtml(b.date || '')} • ${escapeHtml(({ Pending: 'Waiting for admin approval', Approved: 'Approved', Declined: 'Declined', Returned: 'Returned' })[b.status] || b.status || 'Pending')}</span>
+              <strong>${escapeHtml(b.item || b.itemName || b.facilityName || b.equipmentName || b.purpose || 'Booking')}</strong>
+              <span>${escapeHtml(formatReturnAlert(b))}</span>
             </li>
           `).join('')
                 : '<li>Walang aktibong booking o hiniram na gamit.</li>';
-      }
-
-      const requestsList = document.getElementById('resRequestsList');
-      if (requestsList) {
-        const label = { Pending: 'Waiting for admin approval', Approved: 'Approved — being prepared, please wait for pickup', Issued: 'Issued — ready for pickup at the Barangay Hall', Declined: 'Declined' };
-        const requests = payload.certRequests || [];
-        requestsList.innerHTML = requests.length
-                ? requests.map((r) => `
-            <li>
-              <strong>${escapeHtml(r.docType)}</strong>
-              <span>${escapeHtml(r.dateRequested || '')} • ${escapeHtml(label[r.status] || r.status)}${r.note ? ` • ${escapeHtml(r.note)}` : ''}</span>
-            </li>
-          `).join('')
-                : '<li>No document requests yet.</li>';
       }
 
       const certsList = document.getElementById('resCertificatesList');
@@ -3384,20 +3234,15 @@
         certsList.innerHTML = certificates.length
                 ? certificates.map((c) => `
             <li>
-              <strong>${escapeHtml(c.docType || 'Barangay Certificate')}</strong>
-              <span>Issued ${escapeHtml(c.dateIssued || '')}${c.purpose ? ` • ${escapeHtml(c.purpose)}` : ''}</span>
+              <strong>${escapeHtml(c.certificateType || c.type || 'Barangay Certificate')}</strong>
+              <span>Status: ${escapeHtml(c.status || 'Recorded')}${c.purpose ? ` • ${escapeHtml(c.purpose)}` : ''}</span>
             </li>
           `).join('')
                 : '<li>Walang naitalang certificate request.</li>';
       }
     }
 
-    window.openResidentLogin = () => setModalOpen(true);
-    openBtn?.addEventListener('click', () => {
-      // Signed in: open the portal page. Otherwise show the login form.
-      if (window.currentResidentName && window.navigate) window.navigate('resident');
-      else setModalOpen(true);
-    });
+    openBtn?.addEventListener('click', () => setModalOpen(true));
     closeBtn?.addEventListener('click', () => setModalOpen(false));
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) setModalOpen(false);
@@ -3405,45 +3250,10 @@
 
     logoutBtn?.addEventListener('click', () => {
       fetch('/api/resident/logout', { method: 'POST' }).catch(() => {});
-      window.currentResidentName = null;
-      const navLabel = document.getElementById('resident-nav-label');
-      if (navLabel) navLabel.textContent = 'Resident Login';
       if (dashboard) {
         dashboard.hidden = true;
         dashboard.setAttribute('hidden', '');
       }
-      if (window.navigate) window.navigate('dashboard');
-    });
-
-    document.getElementById('resRequestForm')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById('resRequestMsg');
-      const docType = document.getElementById('resRequestDoc').value;
-      const purposeInput = document.getElementById('resRequestPurpose');
-      msg.textContent = 'Sending…';
-      try {
-        const res = await fetch('/api/certificate-requests', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ docType, purpose: purposeInput.value })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.success) {
-          msg.textContent = data.message || 'Could not send your request.';
-          return;
-        }
-        msg.textContent = 'Request sent. It is pending until a barangay administrator accepts it.';
-        purposeInput.value = '';
-        const me = await fetch('/api/resident/me').then(r => r.json());
-        if (me && me.success) renderResidentView(me);
-      } catch (_) {
-        msg.textContent = 'Could not reach the server. Please try again.';
-      }
-    });
-
-    window.addEventListener('booking-submitted', () => {
-      if (!window.currentResidentName) return;
-      fetch('/api/resident/me').then(r => r.json()).then(d => { if (d && d.success) renderResidentView(d); }).catch(() => {});
     });
 
     // Restore a resident's view after a reload from the server's own session (nothing is kept in the browser).
@@ -3476,7 +3286,6 @@
 
         setModalOpen(false);
         renderResidentView(data);
-        if (window.navigate) window.navigate('resident');
       } catch (_) {
         if (errorEl) {
           errorEl.textContent = 'Nagka-error sa koneksyon sa server.';
